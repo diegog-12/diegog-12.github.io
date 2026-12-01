@@ -507,9 +507,9 @@ async function start() {
     const productObjects = new Map();
     // PRODUCTS viene de products.js (script clásico cargado antes que este módulo)
     const prods = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
-    prods.forEach((p, i) => {
+    // Solo los productos marcados con vitrina: true (máximo 8)
+    prods.filter((p) => p.vitrina && PRODUCT_BUILDERS[p.art]).slice(0, 8).forEach((p, i) => {
         const build = PRODUCT_BUILDERS[p.art];
-        if (!build) return;
         const obj = build();
         const front = i < 4;
         const col = i % 4;
@@ -780,7 +780,10 @@ async function start() {
         if (mobile) wantPos.sub(wantTgt).multiplyScalar(1.45).add(wantTgt);
         const sa = sideShift(i === 0 ? "hero" : ka.side), sb = sideShift(i + 1 === 0 ? "hero" : kb.side);
         const sx = lerp(sa.x, sb.x, e), sy = lerp(sa.y, sb.y, e);
-        const near = t < 0.5 ? i : Math.min(i + 1, sections.length - 1);
+        // Activa la sección que ocupa el centro de la pantalla (las secciones largas, como la carta, quedan activas todo el tiempo)
+        const mid = window.innerHeight / 2;
+        let near = sections.findIndex((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+        if (near < 0) near = t < 0.5 ? i : Math.min(i + 1, sections.length - 1);
         if (near !== activeIndex) {
             activeIndex = near;
             sections.forEach((s, k) => s.classList.toggle("is-active", k === near));

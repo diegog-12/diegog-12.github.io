@@ -142,30 +142,90 @@ const PRODUCT_ART = {
         </g>`,
 };
 
+// Limonada clásica (aún sin foto): ilustración a partir del vaso del cold brew
+PRODUCT_ART.limonada = PRODUCT_ART.coldbrew
+    .replace(/#4A1E0A/g, "#F1DE76").replace(/#7A3712/g, "#E6CF55")
+    .replace(/#F39A2B/g, "#8DBF3A").replace(/#FFC067/g, "#D6EC8C");
+
+/* ---------- Carta ----------
+   photo: foto del producto (carpeta img/carta).
+   art: ilustración de respaldo y modelo 3D de la vitrina.
+   vitrina: true = aparece en la vitrina del mundo 3D (máximo 8).
+   featured: true = el carrusel de la portada clásica empieza en este producto. */
 const PRODUCTS = [
-    { id: 1, art: "espresso", name: "Espresso Contexto Doble", category: "calientes", price: 7.50, tag: "Incluye QR Reto Viral", color: "#5A2A10",
-      desc: "Extracción intensa de grano peruano de altura. Escanea el QR para verificar noticias y ganar 5% de descuento." },
-    { id: 2, art: "cappuccino", name: "Cappuccino Artesanal", category: "calientes", price: 10.00, tag: "Favorito", color: "#C24E16",
-      desc: "Espresso equilibrado con leche vaporizada sedosa y toque de cacao." },
-    { id: 3, art: "latte", name: "Latte de Vainilla & Panela", category: "calientes", price: 11.50, tag: "Especial", color: "#4E6B3A",
-      desc: "Suave café con leche endulzado naturalmente con panela orgánica." },
-    { id: 4, art: "coldbrew", featured: true, name: "Cold Brew Naranja", category: "frios", price: 12.00, tag: "Refrescante", color: "#1D5457",
-      desc: "Café macerado en frío por 16 horas con un toque cítrico de naranja." },
-    { id: 5, art: "frappe", name: "Frappé Mocha Intenso", category: "frios", price: 13.50, tag: "Top Ventas", color: "#2E4766",
-      desc: "Mezcla helada de espresso, chocolate bitter y crema batida." },
-    { id: 6, art: "cheesecake", name: "Cheesecake de Maracuyá", category: "postres", price: 12.50, tag: "Casero", color: "#A23B5C",
-      desc: "Base crocante de galleta, crema suave y jalea natural de maracuyá." },
-    { id: 7, art: "brownie", name: "Brownie Tibio con Pecanas", category: "postres", price: 9.00, tag: "Ideal con café", color: "#4A1F2A",
-      desc: "Chocolate al 70% con trozos de pecanas tostadas." },
-    { id: 8, art: "croissant", name: "Croissant Mixto Artesanal", category: "salados", price: 11.00, tag: "Recién horneado", color: "#9A5512",
-      desc: "Hojaldre de mantequilla relleno de jamón inglés y queso edam fundido." },
+    // Bebidas calientes
+    { id: 101, category: "calientes", name: "Café pasado", price: 4.50, photo: "img/carta/cafe_pasado.jpg", art: "espresso", color: "#5A2A10", vitrina: true,
+      desc: "Café filtrado al estilo tradicional, intenso y aromático." },
+    { id: 102, category: "calientes", name: "Café americano", price: 5.50, photo: "img/carta/cafe_americano.jpg", art: "espresso", color: "#4A2412",
+      desc: "Espresso alargado con agua caliente, suave para tomar con calma." },
+    { id: 103, category: "calientes", name: "Café con leche", price: 6.00, photo: "img/carta/cafe_con_leche.jpg", art: "latte", color: "#7A4A22",
+      desc: "Café con leche caliente, el clásico de todos los días." },
+    { id: 104, category: "calientes", name: "Cappuccino", price: 7.50, photo: "img/carta/cappuccino.jpg", art: "cappuccino", color: "#C24E16", vitrina: true,
+      desc: "Espresso con leche vaporizada y espuma cremosa." },
+    { id: 105, category: "calientes", name: "Café latte", price: 8.00, photo: "img/carta/cafe_latte.jpg", art: "latte", color: "#8C5A2E", vitrina: true,
+      desc: "Espresso con abundante leche vaporizada y una capa de espuma." },
+    { id: 106, category: "calientes", name: "Mocaccino", price: 9.00, photo: "img/carta/mocaccino.jpg", art: "cappuccino", color: "#4A1F2A",
+      desc: "Espresso, chocolate y leche, coronado con crema." },
+
+    // Bebidas frías
+    { id: 201, category: "frios", name: "Café helado", price: 7.00, photo: "img/carta/cafe_helado.jpg", art: "coldbrew", color: "#1D5457", vitrina: true,
+      desc: "Café frío servido con hielo, refrescante." },
+    { id: 202, category: "frios", name: "Latte helado", price: 8.00, photo: "img/carta/latte_helado.jpg", art: "coldbrew", color: "#2E4766",
+      desc: "Espresso con leche fría y hielo." },
+    { id: 203, category: "frios", name: "Frappé de café", price: 9.00, photo: "img/carta/frappe_de_cafe.jpg", art: "frappe", color: "#3B4F6B", vitrina: true, featured: true,
+      desc: "Café licuado con hielo, coronado con crema batida." },
+    { id: 204, category: "frios", name: "Frappé de Oreo", price: 10.00, photo: "img/carta/frappe_de_oreo.jpg", art: "frappe", color: "#24303F",
+      desc: "Frappé cremoso con galleta Oreo y crema batida." },
+    { id: 205, category: "frios", name: "Milkshake de chocolate", price: 9.00, photo: "img/carta/milkshake_de_chocolate.jpg", art: "frappe", color: "#4A2412",
+      desc: "Batido cremoso de chocolate con crema." },
+    { id: 206, category: "frios", name: "Milkshake de fresa", price: 9.00, photo: "img/carta/milkshake_de_fresa.jpg", art: "frappe", color: "#A23B5C",
+      desc: "Batido cremoso de fresa con crema." },
+    { id: 207, category: "frios", name: "Limonada clásica", price: 5.00, art: "limonada", color: "#4E6B3A",
+      desc: "Limonada natural recién preparada." },
+    { id: 208, category: "frios", name: "Limonada frozen", price: 7.00, photo: "img/carta/limonada_frozen.jpg", art: "limonada", color: "#5C7A2E",
+      desc: "Limonada granizada, bien helada." },
+    { id: 209, category: "frios", name: "Maracuyá frozen", price: 7.00, photo: "img/carta/maracuya_frozen.jpg", art: "limonada", color: "#9A6A00",
+      desc: "Maracuyá granizado, bien helado." },
+
+    // Aperitivos
+    { id: 301, category: "aperitivos", name: "Sándwich mixto", price: 6.00, photo: "img/carta/sandwich_mixto.jpg", art: "croissant", color: "#9A5512",
+      desc: "Jamón y queso en pan de molde tostado." },
+    { id: 302, category: "aperitivos", name: "Sándwich de pollo clásico", price: 8.00, photo: "img/carta/sandwich_de_pollo_clasico.jpg", art: "croissant", color: "#8C4F12",
+      desc: "Pollo con lechuga y mayonesa." },
+    { id: 303, category: "aperitivos", name: "Sándwich de pollo con palta", price: 9.00, photo: "img/carta/sandwich_de_pollo_con_palta.jpg", art: "croissant", color: "#4E6B3A",
+      desc: "Pollo con palta." },
+    { id: 304, category: "aperitivos", name: "Sándwich triple", price: 10.00, photo: "img/carta/sandwich_triple.jpg", art: "croissant", color: "#B25E1A",
+      desc: "Pollo, jamón y queso, sin huevo." },
+    { id: 305, category: "aperitivos", name: "Sándwich de atún", price: 8.00, photo: "img/carta/sandwich_de_atun.jpg", art: "croissant", color: "#2E4766",
+      desc: "Atún con mayonesa y lechuga." },
+    { id: 306, category: "aperitivos", name: "Empanada de carne", price: 5.00, photo: "img/carta/empanada_de_carne.jpg", art: "croissant", color: "#A24A16",
+      desc: "Empanada rellena de carne." },
+    { id: 307, category: "aperitivos", name: "Empanada de pollo", price: 5.00, photo: "img/carta/empanada_de_pollo.jpg", art: "croissant", color: "#B0681C",
+      desc: "Empanada rellena de pollo." },
+
+    // Postres
+    { id: 401, category: "postres", name: "Cheesecake de Oreo", price: 8.00, photo: "img/carta/cheesecake_de_oreo.jpg", art: "cheesecake", color: "#24303F",
+      desc: "Cheesecake cremoso con galleta Oreo." },
+    { id: 402, category: "postres", name: "Cheesecake de maracuyá", price: 8.00, photo: "img/carta/cheesecake_de_maracuya.jpg", art: "cheesecake", color: "#9A6A00", vitrina: true,
+      desc: "Cheesecake cremoso con salsa de maracuyá." },
+    { id: 403, category: "postres", name: "Cheesecake de frutos rojos", price: 9.00, photo: "img/carta/cheesecake_de_frutos_rojos.jpg", art: "cheesecake", color: "#A23B5C",
+      desc: "Cheesecake cremoso con frutos rojos." },
+    { id: 404, category: "postres", name: "Brownie con fudge", price: 6.00, photo: "img/carta/brownie_con_fudge.jpg", art: "brownie", color: "#4A1F2A", vitrina: true,
+      desc: "Brownie de chocolate bañado en fudge." },
+    { id: 405, category: "postres", name: "Torta de chocolate", price: 7.00, photo: "img/carta/torta_de_chocolate.jpg", art: "brownie", color: "#5A2A10",
+      desc: "Tajada de torta de chocolate." },
+    { id: 406, category: "postres", name: "Waffle con Oreo, fudge y crema", price: 10.00, photo: "img/carta/waffle_con_oreo_fudge_y_crema.jpg", art: "brownie", color: "#8C4F12",
+      desc: "Waffle con galleta Oreo, fudge y crema." },
+    { id: 407, category: "postres", name: "Crepe de plátano con manjar", price: 8.00, photo: "img/carta/crepe_de_platano_con_manjar.jpg", art: "croissant", color: "#B0681C",
+      desc: "Crepe relleno de plátano con manjar." },
 ];
 
-const CATEGORY_LABEL = { calientes: "Café caliente", frios: "Bebida fría", postres: "Postre", salados: "Sándwich" };
+const CATEGORY_LABEL = { calientes: "Bebida caliente", frios: "Bebida fría", aperitivos: "Aperitivo", postres: "Postre" };
+const CATEGORY_TITLE = { calientes: "Bebidas calientes", frios: "Bebidas frías", aperitivos: "Aperitivos", postres: "Postres" };
 
 function productArt(product, cls = "") {
     if (product.photo) {
-        return `<img class="${cls} product-photo" src="${product.photo}" alt="" loading="lazy">`;
+        return `<img class="${cls} product-photo" src="${product.photo}" alt="${String(product.name).replace(/"/g, "&quot;")}" loading="lazy" decoding="async">`;
     }
     // ids únicos para los clipPath cuando la misma ilustración aparece varias veces
     const uid = `${product.art}${Math.random().toString(36).slice(2, 7)}`;

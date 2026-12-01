@@ -32,7 +32,6 @@
                 <a href="#marca" class="nav-pill" data-station-link="marca">La Marca</a>
                 <a href="#carta" class="nav-pill" data-station-link="carta">Carta</a>
                 <a href="#delivery" class="nav-pill" data-station-link="delivery">Delivery</a>
-                <a href="#visitanos" class="nav-pill" data-station-link="visitanos">Visítanos</a>
                 <a href="biblioteca.html" class="nav-pill">Biblioteca</a>
                 <a href="noticias.html" class="nav-pill">Noticias</a>
             </nav>
@@ -87,14 +86,15 @@
             <div class="panel panel-wide">
                 <h2>Nuestra carta</h2>
                 <p class="panel-lead">Cada producto incluye un QR con un reto y descuentos del 5% al 10%. <span class="only-3d">También puedes tocar los productos de la vitrina 3D.</span></p>
+                <section class="menu-carousel menu-carousel-compact" data-menu-carousel aria-label="Carta con fotos"></section>
                 <div class="menu-controls">
                     <div class="filter-buttons" role="group" aria-label="Filtrar por categoría">
                         <span class="filter-indicator" aria-hidden="true"></span>
                     <button class="filter-btn active" data-category="todos" aria-pressed="true">Todos</button>
-                    <button class="filter-btn" data-category="calientes" aria-pressed="false">Cafés Calientes</button>
-                    <button class="filter-btn" data-category="frios" aria-pressed="false">Bebidas Frías</button>
+                    <button class="filter-btn" data-category="calientes" aria-pressed="false">Bebidas calientes</button>
+                    <button class="filter-btn" data-category="frios" aria-pressed="false">Bebidas frías</button>
+                    <button class="filter-btn" data-category="aperitivos" aria-pressed="false">Aperitivos</button>
                     <button class="filter-btn" data-category="postres" aria-pressed="false">Postres</button>
-                    <button class="filter-btn" data-category="salados" aria-pressed="false">Sándwiches</button>
                     </div>
                     <label class="search-wrap">
                         <span class="sr-only">Buscar en la carta</span>
@@ -247,6 +247,7 @@
     <script src="script.js"></script>
     <script src="firebase-config.js"></script>
     <script src="app.js"></script>
+    <script src="carousel.js"></script>
     <script type="module" src="firebase-backend.js"></script>
     <script>
         // si el 3D no carga en 6 s, la página sigue funcionando sin él

@@ -40,18 +40,22 @@
     <main class="menu-section page-section">
         <div class="container">
             <div class="section-header" data-reveal>
-                <h2>Nuestra Carta con QR Educativo<svg class="wave" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 40 2, 80 14, 120 8 S 200 2, 237 8"/></svg></h2>
-                <p>Cada producto incluye un código QR vinculado a retos virales y descuentos del 5% al 10%.</p>
+                <h2>Nuestra carta<svg class="wave" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 40 2, 80 14, 120 8 S 200 2, 237 8"/></svg></h2>
+                <p>Desliza para ver cada producto. Cada uno incluye un código QR con un reto y descuentos del 5% al 10%.</p>
             </div>
+
+            <section class="menu-carousel" data-menu-carousel aria-label="Carta con fotos"></section>
+
+            <h3 class="menu-all-title">Toda la carta</h3>
 
             <div class="menu-controls">
                 <div class="filter-buttons" role="group" aria-label="Filtrar por categoría">
                     <span class="filter-indicator" aria-hidden="true"></span>
                     <button class="filter-btn active" data-category="todos" aria-pressed="true">Todos</button>
-                    <button class="filter-btn" data-category="calientes" aria-pressed="false">Cafés Calientes</button>
-                    <button class="filter-btn" data-category="frios" aria-pressed="false">Bebidas Frías</button>
+                    <button class="filter-btn" data-category="calientes" aria-pressed="false">Bebidas calientes</button>
+                    <button class="filter-btn" data-category="frios" aria-pressed="false">Bebidas frías</button>
+                    <button class="filter-btn" data-category="aperitivos" aria-pressed="false">Aperitivos</button>
                     <button class="filter-btn" data-category="postres" aria-pressed="false">Postres</button>
-                    <button class="filter-btn" data-category="salados" aria-pressed="false">Sándwiches</button>
                 </div>
                 <label class="search-wrap">
                     <span class="sr-only">Buscar en la carta</span>
@@ -107,6 +111,7 @@
     <script src="script.js"></script>
     <script src="firebase-config.js"></script>
     <script src="app.js"></script>
+    <script src="carousel.js"></script>
     <script type="module" src="firebase-backend.js"></script>
 </body>
 </html>

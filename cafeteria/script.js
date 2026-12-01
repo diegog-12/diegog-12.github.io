@@ -35,6 +35,8 @@ const ART = {
         <path class="accent" d="M42 22l-4 13"/>`,
 };
 
+ART.aperitivos = ART.salados;
+
 function artSvg(category, cls = "product-art") {
     return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ART[category] || ART.calientes}</svg>`;
 }
@@ -239,7 +241,7 @@ function renderMenu(category = "todos", searchTerm = "") {
     menuGrid.innerHTML = filtered.map((product, i) => `
         <article class="product-card enter" style="--i:${Math.min(i, 7)}">
             <div class="product-banner" style="--banner:${product.color}">
-                <span class="product-tag">${escapeHTML(product.tag)}</span>
+                ${product.tag ? `<span class="product-tag">${escapeHTML(product.tag)}</span>` : ""}
                 ${productArt(product, "product-illus")}
             </div>
             <div class="product-body">
@@ -729,7 +731,7 @@ const FAQ = [
     { test: /qr|reto|descuento|promo/i,
       reply: "Cada producto trae un QR con un reto de verificación de noticias. Si lo superas, ganas entre 5% y 10% de descuento." },
     { test: /carta|men[uú]|precio|cu[aá]nto|caf[eé]|postre|s[aá]ndwich/i,
-      reply: "Tenemos cafés calientes, bebidas frías, postres y sándwiches, desde S/ 7.50.",
+      reply: `Tenemos bebidas calientes, bebidas frías, aperitivos y postres, desde S/ ${Math.min(...PRODUCTS.map((p) => p.price)).toFixed(2)}.`,
       link: { href: "carta.html", text: "Ver la carta" } },
     { test: /^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches|hey)\b/i,
       reply: "¡Hola! ¿En qué te ayudo? Puedo contarte del horario, la carta, el delivery o los retos QR." },
