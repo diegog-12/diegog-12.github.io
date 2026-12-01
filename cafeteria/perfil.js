@@ -32,7 +32,8 @@
 
     function afterAuth(user) {
         CTX.renderChips();
-        if (params.get("volver") === "reto") { location.href = "reto.html"; return; }
+        const back = params.get("volver");
+        if (back === "reto" || back === "biblioteca") { location.href = `${back}.html`; return; }
         render();
         toast(`¡Hola, ${user.name.split(" ")[0]}!`);
     }

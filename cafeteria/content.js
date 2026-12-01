@@ -74,14 +74,27 @@ const NEWS = [
 
 /* ---------- Biblioteca virtual ----------
    ⚠️ Reemplaza esta lista por los libros que de verdad tiene la minibiblioteca.
-   pages: número aproximado; cada lector puede ajustarlo a su edición. */
+   pages: número aproximado; cada lector puede ajustarlo a su edición.
+   read: enlace para leerlo gratis y de forma legal (solo obras de dominio público).
+   genre: categoría para los filtros. */
 const BOOKS = [
-    { id: "b1", title: "Tradiciones peruanas", author: "Ricardo Palma", pages: 300, color: "#C24E16" },
-    { id: "b2", title: "Los ríos profundos", author: "José María Arguedas", pages: 260, color: "#1D5457" },
-    { id: "b3", title: "Los heraldos negros", author: "César Vallejo", pages: 110, color: "#24160F" },
-    { id: "b4", title: "1984", author: "George Orwell", pages: 326, color: "#A23B5C" },
-    { id: "b5", title: "Fahrenheit 451", author: "Ray Bradbury", pages: 190, color: "#E87A14" },
-    { id: "b6", title: "El principito", author: "Antoine de Saint-Exupéry", pages: 96, color: "#2E4766" },
-    { id: "b7", title: "Cien años de soledad", author: "Gabriel García Márquez", pages: 471, color: "#4E6B3A" },
-    { id: "b8", title: "Don Quijote de la Mancha", author: "Miguel de Cervantes", pages: 1100, color: "#8C4F12" },
+    { id: "b1", title: "Tradiciones peruanas", author: "Ricardo Palma", pages: 300, color: "#C24E16", genre: "Perú",
+      read: "https://es.wikisource.org/wiki/Tradiciones_peruanas",
+      about: "Relatos breves y llenos de humor sobre la Lima virreinal y republicana, mezcla de historia y leyenda." },
+    { id: "b2", title: "Los ríos profundos", author: "José María Arguedas", pages: 260, color: "#1D5457", genre: "Perú",
+      about: "Un adolescente entre el mundo andino y el mundo criollo: una de las grandes novelas peruanas." },
+    { id: "b3", title: "Los heraldos negros", author: "César Vallejo", pages: 110, color: "#24160F", genre: "Poesía",
+      read: "https://es.wikisource.org/wiki/Los_heraldos_negros",
+      about: "El primer poemario de Vallejo (1918), que abre con el célebre “Hay golpes en la vida, tan fuertes… ¡Yo no sé!”." },
+    { id: "b4", title: "1984", author: "George Orwell", pages: 326, color: "#A23B5C", genre: "Desinformación",
+      about: "Una sociedad vigilada donde el gobierno reescribe la verdad. Ideal para pensar en la manipulación de la información." },
+    { id: "b5", title: "Fahrenheit 451", author: "Ray Bradbury", pages: 190, color: "#E87A14", genre: "Desinformación",
+      about: "Un futuro en el que los libros están prohibidos y se queman. Un clásico sobre el valor de leer y pensar." },
+    { id: "b6", title: "El principito", author: "Antoine de Saint-Exupéry", pages: 96, color: "#2E4766", genre: "Clásicos",
+      about: "Un piloto perdido en el desierto conoce a un pequeño príncipe. Breve, para leer en una tarde de café." },
+    { id: "b7", title: "Cien años de soledad", author: "Gabriel García Márquez", pages: 471, color: "#4E6B3A", genre: "Clásicos",
+      about: "La historia de la familia Buendía en Macondo, cumbre del realismo mágico." },
+    { id: "b8", title: "Don Quijote de la Mancha", author: "Miguel de Cervantes", pages: 1100, color: "#8C4F12", genre: "Clásicos",
+      read: "https://es.wikisource.org/wiki/El_ingenioso_hidalgo_Don_Quijote_de_la_Mancha",
+      about: "El caballero que confundía molinos con gigantes: la novela que cuestiona cómo distinguimos lo real de lo imaginado." },
 ];
