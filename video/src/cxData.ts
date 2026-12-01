@@ -47,7 +47,7 @@ export const CX = {
  "captions": [
   {
    "from": 21,
-   "to": 64,
+   "to": 62,
    "words": [
     {
      "t": 21,
@@ -55,49 +55,49 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 36,
+     "t": 35,
      "w": "sinceros:",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 63,
-   "to": 91,
+   "from": 61,
+   "to": 86,
    "words": [
     {
-     "t": 63,
+     "t": 61,
      "w": "pasamos",
      "style": "sans"
     },
     {
-     "t": 79,
+     "t": 76,
      "w": "el",
      "style": "sans"
     },
     {
-     "t": 83,
+     "t": 80,
      "w": "día",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 91,
-   "to": 139,
+   "from": 86,
+   "to": 129,
    "words": [
     {
-     "t": 91,
+     "t": 86,
      "w": "pegados",
      "style": "sans"
     },
     {
-     "t": 107,
+     "t": 101,
      "w": "al",
      "style": "sans"
     },
     {
-     "t": 111,
+     "t": 104,
      "w": "celular.",
      "style": "shout"
     }
@@ -105,7 +105,7 @@ export const CX = {
   },
   {
    "from": 198,
-   "to": 247,
+   "to": 239,
    "words": [
     {
      "t": 198,
@@ -113,75 +113,75 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 217,
+     "t": 212,
      "w": "con",
      "style": "sans"
     },
     {
-     "t": 223,
+     "t": 217,
      "w": "amigos,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 247,
-   "to": 279,
+   "from": 239,
+   "to": 268,
    "words": [
     {
-     "t": 247,
+     "t": 239,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 251,
+     "t": 242,
      "w": "aun",
      "style": "sans"
     },
     {
-     "t": 259,
+     "t": 249,
      "w": "así,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 279,
-   "to": 310,
+   "from": 268,
+   "to": 297,
    "words": [
     {
-     "t": 279,
+     "t": 268,
      "w": "cada",
      "style": "sans"
     },
     {
-     "t": 288,
+     "t": 276,
      "w": "uno",
      "style": "sans"
     },
     {
-     "t": 296,
+     "t": 284,
      "w": "termina",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 310,
-   "to": 356,
+   "from": 297,
+   "to": 338,
    "words": [
     {
-     "t": 310,
+     "t": 297,
      "w": "mirando",
      "style": "sans"
     },
     {
-     "t": 323,
+     "t": 309,
      "w": "su",
      "style": "sans"
     },
     {
-     "t": 328,
+     "t": 313,
      "w": "pantalla.",
      "style": "shout"
     }
@@ -189,7 +189,7 @@ export const CX = {
   },
   {
    "from": 429,
-   "to": 453,
+   "to": 450,
    "words": [
     {
      "t": 429,
@@ -197,33 +197,33 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 435,
+     "t": 434,
      "w": "eso",
      "style": "sans"
     },
     {
-     "t": 442,
+     "t": 440,
      "w": "nace",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 453,
-   "to": 496,
+   "from": 450,
+   "to": 490,
    "words": [
     {
-     "t": 453,
+     "t": 450,
      "w": "un",
      "style": "sans"
     },
     {
-     "t": 457,
+     "t": 453,
      "w": "lugar",
      "style": "sans"
     },
     {
-     "t": 467,
+     "t": 463,
      "w": "diferente.",
      "style": "script"
     }
@@ -231,7 +231,7 @@ export const CX = {
   },
   {
    "from": 573,
-   "to": 627,
+   "to": 619,
    "words": [
     {
      "t": 573,
@@ -239,107 +239,107 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 578,
+     "t": 576,
      "w": "presentamos",
      "style": "sans"
     },
     {
-     "t": 598,
+     "t": 593,
      "w": "Contexto:",
      "style": "script"
     }
    ]
   },
   {
-   "from": 629,
-   "to": 665,
+   "from": 616,
+   "to": 648,
    "words": [
     {
-     "t": 629,
+     "t": 616,
      "w": "una",
      "style": "sans"
     },
     {
-     "t": 635,
+     "t": 621,
      "w": "cafetería",
      "style": "sans"
     },
     {
-     "t": 656,
+     "t": 641,
      "w": "hecha",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 665,
-   "to": 701,
+   "from": 648,
+   "to": 678,
    "words": [
     {
-     "t": 665,
+     "t": 648,
      "w": "para",
      "style": "sans"
     },
     {
-     "t": 671,
+     "t": 653,
      "w": "desconectarte",
      "style": "sans"
     },
     {
-     "t": 697,
+     "t": 675,
      "w": "de",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 701,
-   "to": 727,
+   "from": 678,
+   "to": 702,
    "words": [
     {
-     "t": 701,
+     "t": 678,
      "w": "las",
      "style": "sans"
     },
     {
-     "t": 707,
+     "t": 683,
      "w": "redes,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 727,
-   "to": 752,
+   "from": 702,
+   "to": 724,
    "words": [
     {
-     "t": 727,
+     "t": 702,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 730,
+     "t": 705,
      "w": "conectar",
      "style": "sans"
     },
     {
-     "t": 747,
+     "t": 720,
      "w": "con",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 752,
-   "to": 788,
+   "from": 724,
+   "to": 759,
    "words": [
     {
-     "t": 752,
+     "t": 724,
      "w": "las",
      "style": "sans"
     },
     {
-     "t": 757,
+     "t": 729,
      "w": "personas.",
      "style": "script"
     }
@@ -347,7 +347,7 @@ export const CX = {
   },
   {
    "from": 858,
-   "to": 889,
+   "to": 886,
    "words": [
     {
      "t": 858,
@@ -355,154 +355,154 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 870,
+     "t": 867,
      "w": "símbolo",
      "style": "script"
     },
     {
-     "t": 884,
+     "t": 880,
      "w": "es",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 889,
-   "to": 926,
+   "from": 886,
+   "to": 919,
    "words": [
     {
-     "t": 889,
+     "t": 886,
      "w": "alguien",
      "style": "sans"
     },
     {
-     "t": 899,
+     "t": 895,
      "w": "que",
      "style": "sans"
     },
     {
-     "t": 903,
+     "t": 898,
      "w": "piensa,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 926,
-   "to": 946,
+   "from": 919,
+   "to": 937,
    "words": [
     {
-     "t": 926,
+     "t": 919,
      "w": "con",
      "style": "sans"
     },
     {
-     "t": 932,
+     "t": 924,
      "w": "su",
      "style": "sans"
     },
     {
-     "t": 937,
+     "t": 927,
      "w": "café",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 946,
-   "to": 966,
+   "from": 937,
+   "to": 952,
    "words": [
     {
-     "t": 946,
+     "t": 937,
      "w": "en",
      "style": "sans"
     },
     {
-     "t": 949,
+     "t": 939,
      "w": "la",
      "style": "sans"
     },
     {
-     "t": 953,
+     "t": 942,
      "w": "mano",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 966,
-   "to": 1001,
+   "from": 952,
+   "to": 980,
    "words": [
     {
-     "t": 966,
+     "t": 952,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 971,
+     "t": 956,
      "w": "una",
      "style": "sans"
     },
     {
-     "t": 977,
+     "t": 961,
      "w": "conversación",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1001,
-   "to": 1034,
+   "from": 980,
+   "to": 1009,
    "words": [
     {
-     "t": 1001,
+     "t": 980,
      "w": "por",
      "style": "sans"
     },
     {
-     "t": 1007,
+     "t": 984,
      "w": "empezar.",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1053,
-   "to": 1082,
+   "from": 1025,
+   "to": 1050,
    "words": [
     {
-     "t": 1053,
+     "t": 1025,
      "w": "Así",
      "style": "sans"
     },
     {
-     "t": 1064,
+     "t": 1033,
      "w": "queremos",
      "style": "sans"
     },
     {
-     "t": 1078,
+     "t": 1046,
      "w": "que",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1082,
-   "to": 1121,
+   "from": 1050,
+   "to": 1085,
    "words": [
     {
-     "t": 1082,
+     "t": 1050,
      "w": "te",
      "style": "sans"
     },
     {
-     "t": 1087,
+     "t": 1053,
      "w": "sientas",
      "style": "sans"
     },
     {
-     "t": 1102,
+     "t": 1067,
      "w": "aquí.",
      "style": "sans"
     }
@@ -510,7 +510,7 @@ export const CX = {
   },
   {
    "from": 1191,
-   "to": 1219,
+   "to": 1216,
    "words": [
     {
      "t": 1191,
@@ -518,107 +518,107 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 1198,
+     "t": 1196,
      "w": "llegar,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1219,
-   "to": 1249,
+   "from": 1216,
+   "to": 1242,
    "words": [
     {
-     "t": 1219,
+     "t": 1216,
      "w": "dejas",
      "style": "sans"
     },
     {
-     "t": 1231,
+     "t": 1225,
      "w": "tu",
      "style": "sans"
     },
     {
-     "t": 1234,
+     "t": 1229,
      "w": "celular",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1249,
-   "to": 1266,
+   "from": 1242,
+   "to": 1256,
    "words": [
     {
-     "t": 1249,
+     "t": 1242,
      "w": "en",
      "style": "sans"
     },
     {
-     "t": 1253,
+     "t": 1244,
      "w": "la",
      "style": "sans"
     },
     {
-     "t": 1256,
+     "t": 1247,
      "w": "caja",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1266,
-   "to": 1294,
+   "from": 1256,
+   "to": 1278,
    "words": [
     {
-     "t": 1266,
+     "t": 1256,
      "w": "de",
      "style": "sans"
     },
     {
-     "t": 1270,
+     "t": 1259,
      "w": "pausa,",
      "style": "script"
     }
    ]
   },
   {
-   "from": 1294,
-   "to": 1316,
+   "from": 1278,
+   "to": 1298,
    "words": [
     {
-     "t": 1294,
+     "t": 1278,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 1298,
+     "t": 1283,
      "w": "te",
      "style": "sans"
     },
     {
-     "t": 1302,
+     "t": 1286,
      "w": "olvidas",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1316,
-   "to": 1367,
+   "from": 1298,
+   "to": 1344,
    "words": [
     {
-     "t": 1316,
+     "t": 1298,
      "w": "de",
      "style": "sans"
     },
     {
-     "t": 1319,
+     "t": 1300,
      "w": "las",
      "style": "sans"
     },
     {
-     "t": 1324,
+     "t": 1305,
      "w": "notificaciones.",
      "style": "sans"
     }
@@ -626,7 +626,7 @@ export const CX = {
   },
   {
    "from": 1437,
-   "to": 1465,
+   "to": 1463,
    "words": [
     {
      "t": 1437,
@@ -634,102 +634,102 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 1446,
+     "t": 1444,
      "w": "taza",
      "style": "sans"
     },
     {
-     "t": 1455,
+     "t": 1453,
      "w": "viene",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1465,
-   "to": 1485,
+   "from": 1463,
+   "to": 1481,
    "words": [
     {
-     "t": 1465,
+     "t": 1463,
      "w": "con",
      "style": "sans"
     },
     {
-     "t": 1472,
+     "t": 1468,
      "w": "un",
      "style": "sans"
     },
     {
-     "t": 1477,
+     "t": 1473,
      "w": "dato",
      "style": "script"
     }
    ]
   },
   {
-   "from": 1485,
-   "to": 1510,
+   "from": 1481,
+   "to": 1504,
    "words": [
     {
-     "t": 1485,
+     "t": 1481,
      "w": "curioso:",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1510,
-   "to": 1550,
+   "from": 1502,
+   "to": 1535,
    "words": [
     {
-     "t": 1510,
+     "t": 1502,
      "w": "el",
      "style": "sans"
     },
     {
-     "t": 1516,
+     "t": 1506,
      "w": "pretexto",
      "style": "sans"
     },
     {
-     "t": 1533,
+     "t": 1520,
      "w": "perfecto",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1550,
-   "to": 1576,
+   "from": 1535,
+   "to": 1556,
    "words": [
     {
-     "t": 1550,
+     "t": 1535,
      "w": "para",
      "style": "sans"
     },
     {
-     "t": 1556,
+     "t": 1539,
      "w": "empezar",
      "style": "sans"
     },
     {
-     "t": 1571,
+     "t": 1551,
      "w": "una",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1576,
-   "to": 1610,
+   "from": 1556,
+   "to": 1586,
    "words": [
     {
-     "t": 1576,
+     "t": 1556,
      "w": "buena",
      "style": "sans"
     },
     {
-     "t": 1585,
+     "t": 1565,
      "w": "charla.",
      "style": "script"
     }
@@ -737,7 +737,7 @@ export const CX = {
   },
   {
    "from": 1689,
-   "to": 1711,
+   "to": 1706,
    "words": [
     {
      "t": 1689,
@@ -745,113 +745,113 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 1696,
+     "t": 1694,
      "w": "juegos",
      "style": "sans"
     },
     {
-     "t": 1708,
+     "t": 1704,
      "w": "de",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1711,
-   "to": 1733,
+   "from": 1706,
+   "to": 1725,
    "words": [
     {
-     "t": 1711,
+     "t": 1706,
      "w": "mesa,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1733,
-   "to": 1765,
+   "from": 1725,
+   "to": 1753,
    "words": [
     {
-     "t": 1733,
+     "t": 1725,
      "w": "buena",
      "style": "sans"
     },
     {
-     "t": 1739,
+     "t": 1731,
      "w": "música,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1765,
-   "to": 1783,
+   "from": 1753,
+   "to": 1768,
    "words": [
     {
-     "t": 1765,
+     "t": 1753,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 1769,
+     "t": 1756,
      "w": "un",
      "style": "sans"
     },
     {
-     "t": 1773,
+     "t": 1760,
      "w": "café",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1783,
-   "to": 1829,
+   "from": 1768,
+   "to": 1808,
    "words": [
     {
-     "t": 1783,
+     "t": 1768,
      "w": "preparado",
      "style": "sans"
     },
     {
-     "t": 1800,
+     "t": 1783,
      "w": "con",
      "style": "sans"
     },
     {
-     "t": 1805,
+     "t": 1787,
      "w": "cariño,",
      "style": "script"
     }
    ]
   },
   {
-   "from": 1829,
-   "to": 1862,
+   "from": 1808,
+   "to": 1836,
    "words": [
     {
-     "t": 1829,
+     "t": 1808,
      "w": "para",
      "style": "sans"
     },
     {
-     "t": 1835,
+     "t": 1813,
      "w": "compartir",
      "style": "sans"
     },
     {
-     "t": 1854,
+     "t": 1830,
      "w": "sin",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 1862,
-   "to": 1884,
+   "from": 1836,
+   "to": 1856,
    "words": [
     {
-     "t": 1862,
+     "t": 1836,
      "w": "prisa.",
      "style": "sans"
     }
@@ -859,7 +859,7 @@ export const CX = {
   },
   {
    "from": 1977,
-   "to": 2021,
+   "to": 2013,
    "words": [
     {
      "t": 1977,
@@ -867,123 +867,123 @@ export const CX = {
      "style": "sans"
     },
     {
-     "t": 1987,
+     "t": 1983,
      "w": "en",
      "style": "sans"
     },
     {
-     "t": 1990,
+     "t": 1986,
      "w": "Contexto,",
      "style": "script"
     }
    ]
   },
   {
-   "from": 2021,
-   "to": 2048,
+   "from": 2013,
+   "to": 2035,
    "words": [
     {
-     "t": 2021,
+     "t": 2013,
      "w": "todo",
      "style": "sans"
     },
     {
-     "t": 2028,
+     "t": 2019,
      "w": "empieza",
      "style": "sans"
     },
     {
-     "t": 2042,
+     "t": 2030,
      "w": "con",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 2048,
-   "to": 2074,
+   "from": 2035,
+   "to": 2057,
    "words": [
     {
-     "t": 2048,
+     "t": 2035,
      "w": "un",
      "style": "sans"
     },
     {
-     "t": 2053,
+     "t": 2039,
      "w": "dato,",
      "style": "script"
     }
    ]
   },
   {
-   "from": 2074,
-   "to": 2095,
+   "from": 2057,
+   "to": 2074,
    "words": [
     {
-     "t": 2074,
+     "t": 2057,
      "w": "sigue",
      "style": "sans"
     },
     {
-     "t": 2084,
+     "t": 2065,
      "w": "con",
      "style": "sans"
     },
     {
-     "t": 2091,
+     "t": 2070,
      "w": "un",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 2095,
-   "to": 2118,
+   "from": 2074,
+   "to": 2092,
    "words": [
     {
-     "t": 2095,
+     "t": 2074,
      "w": "sorbo,",
      "style": "script"
     }
    ]
   },
   {
-   "from": 2118,
-   "to": 2142,
+   "from": 2092,
+   "to": 2115,
    "words": [
     {
-     "t": 2118,
+     "t": 2092,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 2122,
+     "t": 2096,
      "w": "termina",
      "style": "sans"
     },
     {
-     "t": 2138,
+     "t": 2112,
      "w": "en",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 2142,
-   "to": 2175,
+   "from": 2115,
+   "to": 2145,
    "words": [
     {
-     "t": 2142,
+     "t": 2115,
      "w": "un",
      "style": "sans"
     },
     {
-     "t": 2147,
+     "t": 2120,
      "w": "buen",
      "style": "sans"
     },
     {
-     "t": 2154,
+     "t": 2126,
      "w": "rato.",
      "style": "script"
     }
@@ -991,7 +991,7 @@ export const CX = {
   },
   {
    "from": 2289,
-   "to": 2321,
+   "to": 2322,
    "words": [
     {
      "t": 2289,
@@ -1001,85 +1001,85 @@ export const CX = {
    ]
   },
   {
-   "from": 2340,
-   "to": 2373,
+   "from": 2338,
+   "to": 2367,
    "words": [
     {
-     "t": 2340,
+     "t": 2338,
      "w": "Desconéctate",
      "style": "sans"
     },
     {
-     "t": 2366,
+     "t": 2361,
      "w": "de",
      "style": "sans"
     },
     {
-     "t": 2370,
+     "t": 2364,
      "w": "la",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 2373,
-   "to": 2401,
+   "from": 2367,
+   "to": 2389,
    "words": [
     {
-     "t": 2373,
+     "t": 2367,
      "w": "pantalla,",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 2401,
-   "to": 2430,
+   "from": 2389,
+   "to": 2416,
    "words": [
     {
-     "t": 2401,
+     "t": 2389,
      "w": "y",
      "style": "sans"
     },
     {
-     "t": 2404,
+     "t": 2393,
      "w": "conéctate",
      "style": "sans"
     },
     {
-     "t": 2425,
+     "t": 2412,
      "w": "con",
      "style": "sans"
     }
    ]
   },
   {
-   "from": 2430,
-   "to": 2466,
+   "from": 2416,
+   "to": 2450,
    "words": [
     {
-     "t": 2430,
+     "t": 2416,
      "w": "las",
      "style": "sans"
     },
     {
-     "t": 2435,
+     "t": 2421,
      "w": "personas.",
      "style": "script"
     }
    ]
   },
   {
-   "from": 2485,
-   "to": 2524,
+   "from": 2466,
+   "to": 2500,
    "words": [
     {
-     "t": 2485,
+     "t": 2466,
      "w": "¡Te",
      "style": "sans"
     },
     {
-     "t": 2490,
+     "t": 2469,
      "w": "esperamos!",
      "style": "script"
     }
@@ -1087,12 +1087,12 @@ export const CX = {
   }
  ],
  "marks": {
-  "piensa": 903,
-  "café": 937,
-  "conversación": 977,
-  "dato": 2053,
-  "sorbo": 2095,
-  "rato": 2154
+  "piensa": 898,
+  "café": 927,
+  "conversación": 961,
+  "dato": 2039,
+  "sorbo": 2074,
+  "rato": 2126
  },
  "scenes": [
   {

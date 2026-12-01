@@ -33,6 +33,8 @@ const CANELA = "#D97A1E";
 const MIEL = "#FAAF2F";
 const CREMA = "#F2DBB4";
 const PAPER = "#F0DBB6"; // logo background, so the full lockup blends in
+// Vivid accents that liven up the brand part.
+const POP = ["#FF4F9A", "#18C6B3", "#7B5CFF", "#B6E23A", "#3AB8FF", "#FF7A1A"];
 const SERIF = "Fraunces, serif";
 const BODY = "'DM Sans', sans-serif";
 
@@ -60,12 +62,12 @@ const STICKERS: {
   fg: string;
 }[] = [
   { from: sec(8.6), to: sec(13.3), text: "3 amigos, 0 conversación", x: 120, y: 300, rot: -5, bg: "#ff2d3d", fg: "white" },
-  { from: sec(41.5), to: sec(46.7), text: "modo pausa: ON", x: 300, y: 180, rot: 4, bg: MIEL, fg: CAFE },
-  { from: sec(50.5), to: sec(55.2), text: "rompe el hielo", x: 560, y: 1080, rot: -6, bg: CAFE, fg: CREMA },
-  { from: sec(56.3), to: sec(64.7), text: "entre clases", x: 70, y: 330, rot: -6, bg: CREMA, fg: CAFE },
-  { from: sec(57.3), to: sec(64.7), text: "después del parcial", x: 480, y: 250, rot: 5, bg: MIEL, fg: CAFE },
-  { from: sec(58.3), to: sec(64.7), text: "con tu grupo de estudio", x: 210, y: 700, rot: -2, bg: CAFE, fg: CREMA },
-  { from: sec(79.5), to: sec(90), text: "pensado para universitarios", x: 140, y: 140, rot: -3, bg: CAFE, fg: CREMA },
+  { from: sec(41.5), to: sec(46.7), text: "modo pausa: ON", x: 300, y: 180, rot: 4, bg: "#18C6B3", fg: "white" },
+  { from: sec(50.5), to: sec(55.2), text: "rompe el hielo", x: 560, y: 1080, rot: -6, bg: "#7B5CFF", fg: "white" },
+  { from: sec(56.3), to: sec(64.7), text: "entre clases", x: 70, y: 330, rot: -6, bg: "#FF4F9A", fg: "white" },
+  { from: sec(57.3), to: sec(64.7), text: "después del parcial", x: 480, y: 250, rot: 5, bg: "#B6E23A", fg: CAFE },
+  { from: sec(58.3), to: sec(64.7), text: "con tu grupo de estudio", x: 210, y: 700, rot: -2, bg: "#3AB8FF", fg: "white" },
+  { from: sec(79.5), to: sec(90), text: "pensado para universitarios", x: 140, y: 140, rot: -3, bg: "#FF4F9A", fg: "white" },
 ];
 const Stickers: React.FC = () => {
   const frame = useCurrentFrame();
@@ -111,13 +113,13 @@ const Particles: React.FC = () => {
   if (vis <= 0) return null;
   return (
     <AbsoluteFill style={{ opacity: vis, pointerEvents: "none" }}>
-      {Array.from({ length: 16 }).map((_, i) => {
+      {Array.from({ length: 28 }).map((_, i) => {
         const speed = 1.2 + random(`ps${i}`) * 2.2;
         const y = 1980 - ((frame * speed + random(`py${i}`) * 2000) % 2100);
         const x = random(`px${i}`) * 1000 + Math.sin(frame / 25 + i) * 40;
         const rot = frame * (random(`pr${i}`) - 0.5) * 6;
         const size = 26 + random(`pz${i}`) * 30;
-        const bean = i % 3 !== 0;
+        const bean = i % 3 === 1;
         return (
           <svg
             key={i}
@@ -138,7 +140,7 @@ const Particles: React.FC = () => {
                 <path d="M20 4 q-6 16 0 32" stroke={CANELA} strokeWidth={3} fill="none" />
               </>
             ) : (
-              <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill={MIEL} />
+              <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill={POP[i % POP.length]} />
             )}
           </svg>
         );
@@ -482,7 +484,7 @@ const PauseBox: React.FC<{ local: number }> = ({ local }) => {
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(180deg, #6b3a14 0%, ${CAFE} 100%)`,
+        background: "linear-gradient(170deg, #7B5CFF 0%, #FF4F9A 100%)",
       }}
     >
       {/* three phones with notifications drop into the box */}
@@ -955,12 +957,12 @@ const Meaning: React.FC<{ local: number; start: number }> = ({ local, start }) =
 // The slogan, word by word: un dato, un sorbo, un buen rato.
 const Slogan: React.FC<{ local: number; start: number }> = ({ local, start }) => {
   const rows = [
-    { at: CX.marks["dato"], text: "Un dato,", bg: CREMA, fg: CAFE, icon: "?" },
-    { at: CX.marks["sorbo"], text: "un sorbo", bg: MIEL, fg: CAFE, icon: "☕" },
-    { at: CX.marks["rato"], text: "y un buen rato", bg: CANELA, fg: CREMA, icon: "☺" },
+    { at: CX.marks["dato"], text: "Un dato,", bg: "#FF4F9A", fg: "white", icon: "?" },
+    { at: CX.marks["sorbo"], text: "un sorbo", bg: "#18C6B3", fg: "white", icon: "☕" },
+    { at: CX.marks["rato"], text: "y un buen rato", bg: "#7B5CFF", fg: "white", icon: "☺" },
   ];
   return (
-    <AbsoluteFill style={{ background: CAFE }}>
+    <AbsoluteFill style={{ background: "linear-gradient(160deg, #2E1A6B 0%, #4A2403 100%)" }}>
       <AbsoluteFill
         style={{
           background: `radial-gradient(circle at 50% 35%, ${CANELA}66 0%, rgba(0,0,0,0) 60%)`,
@@ -1143,7 +1145,7 @@ const Grade: React.FC = () => {
     [0, sec(3), sec(8), sec(13), sec(17), sec(90)],
     ["#ff9f43", "#2e86de", "#1e3799", "#1e3799", "#ffb142", "#ffb142"],
   );
-  const op = interpolate(frame, [sec(16), sec(19)], [0.45, 0.18], clamp);
+  const op = interpolate(frame, [sec(16), sec(19)], [0.45, 0.06], clamp);
   return (
     <>
       <AbsoluteFill style={{ background: c, mixBlendMode: "soft-light", opacity: op }} />
@@ -1172,9 +1174,7 @@ const Captions: React.FC = () => {
   const cap = CX.captions[ci];
   const solution = frame >= sec(18);
   const neonColor = solution
-    ? ci % 2
-      ? MIEL
-      : "#ffe9b0"
+    ? POP[ci % POP.length]
     : ci % 2
       ? "#ff2d3d"
       : "#ffe14d";
@@ -1218,7 +1218,7 @@ const Captions: React.FC = () => {
                   fontSize: 180,
                   lineHeight: 0.9,
                   color: neonColor,
-                  textShadow: neon(solution ? CANELA : neonColor),
+                  textShadow: neon(neonColor),
                   transform: `${reveal.transform} rotate(-6deg)`,
                   padding: "0 10px",
                   flexBasis: "100%",
@@ -1238,7 +1238,7 @@ const Captions: React.FC = () => {
                   fontFamily: CAPS,
                   fontSize: 170,
                   lineHeight: 1,
-                  color: solution ? CANELA : "#e5121b",
+                  color: solution ? POP[(ci + 2) % POP.length] : "#e5121b",
                   textTransform: "uppercase",
                   textShadow: "0 6px 24px rgba(0,0,0,0.7)",
                   flexBasis: "100%",
@@ -1273,6 +1273,129 @@ const Captions: React.FC = () => {
   );
 };
 
+// Big soft colour blobs drifting over the brand scenes.
+const ColorBlobs: React.FC = () => {
+  const frame = useCurrentFrame();
+  const vis = interpolate(frame, [sec(17.5), sec(19)], [0, 1], clamp);
+  if (vis <= 0) return null;
+  return (
+    <AbsoluteFill style={{ opacity: vis * 0.8, mixBlendMode: "soft-light", pointerEvents: "none" }}>
+      {POP.map((c, i) => {
+        const t = frame / 60 + i * 1.7;
+        return (
+          <div
+            key={c}
+            style={{
+              position: "absolute",
+              left: 540 + Math.cos(t * (0.6 + i * 0.1)) * 420 - 380,
+              top: 960 + Math.sin(t * (0.5 + i * 0.13)) * 760 - 380,
+              width: 760,
+              height: 760,
+              borderRadius: 380,
+              background: c,
+              filter: "blur(90px)",
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Spinning doodles (stars, rings, squiggles) around the edges.
+const Doodles: React.FC = () => {
+  const frame = useCurrentFrame();
+  const vis = interpolate(frame, [sec(18), sec(19.5)], [0, 1], clamp);
+  if (vis <= 0 || frame > sec(88)) return null;
+  const spots = [
+    [70, 520], [960, 640], [90, 1160], [950, 1240], [520, 120], [880, 90],
+  ];
+  return (
+    <AbsoluteFill style={{ opacity: vis, pointerEvents: "none" }}>
+      {spots.map(([x, y], i) => {
+        const c = POP[i % POP.length];
+        const s = 1 + 0.25 * Math.sin(frame / 9 + i);
+        return (
+          <svg
+            key={i}
+            width={90}
+            height={90}
+            viewBox="0 0 90 90"
+            style={{ position: "absolute", left: x - 45, top: y - 45 + Math.sin(frame / 14 + i) * 14, transform: `rotate(${frame * (i % 2 ? 2 : -2)}deg) scale(${s})` }}
+          >
+            {i % 3 === 0 && <path d="M45 5 L54 36 L85 45 L54 54 L45 85 L36 54 L5 45 L36 36 Z" fill={c} />}
+            {i % 3 === 1 && <circle cx={45} cy={45} r={30} fill="none" stroke={c} strokeWidth={12} strokeDasharray="20 14" />}
+            {i % 3 === 2 && <path d="M8 55 q12 -30 24 0 t24 0 t24 0" fill="none" stroke={c} strokeWidth={10} strokeLinecap="round" />}
+          </svg>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Colourful confetti bursts at the brand reveal and every scene change.
+const BURSTS = [sec(18.6), ...WHIPS, CX.marks["rato"]];
+const Confetti: React.FC = () => {
+  const frame = useCurrentFrame();
+  const at = BURSTS.find((b) => frame >= b && frame < b + 45);
+  if (at === undefined) return null;
+  const l = frame - at;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: 46 }).map((_, i) => {
+        const ang = random(`ca${at}${i}`) * Math.PI * 2;
+        const v = 14 + random(`cv${at}${i}`) * 26;
+        const x = 540 + Math.cos(ang) * v * l;
+        const y = 900 + Math.sin(ang) * v * l + 0.55 * l * l;
+        const w = 18 + random(`cw${at}${i}`) * 18;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: w,
+              height: i % 2 ? w : w * 0.45,
+              borderRadius: i % 3 === 0 ? w : 4,
+              background: POP[i % POP.length],
+              transform: `rotate(${l * (8 + i)}deg)`,
+              opacity: interpolate(l, [30, 45], [1, 0], clamp),
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Coloured diagonal bands that sweep across on each scene change.
+const ColorWipe: React.FC = () => {
+  const frame = useCurrentFrame();
+  const at = WHIPS.find((w) => Math.abs(frame - w) < 10);
+  if (at === undefined) return null;
+  const p = interpolate(frame, [at - 10, at + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const k = WHIPS.indexOf(at);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+      {[0, 1, 2].map((j) => (
+        <div
+          key={j}
+          style={{
+            position: "absolute",
+            top: -400,
+            left: -1600 + (p * 3400) - j * 260,
+            width: 320,
+            height: 2800,
+            background: POP[(k + j) % POP.length],
+            transform: "rotate(18deg)",
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
 export const CafeContexto: React.FC = () => {
   const musicVolume = (f: number) => {
     const speaking = CX.captions.some((c) => f >= c.from - 6 && f < c.to + 6);
@@ -1284,8 +1407,12 @@ export const CafeContexto: React.FC = () => {
       <Glitch>
         <Scenes />
       </Glitch>
+      <ColorBlobs />
+      <Doodles />
       <Particles />
       <Grade />
+      <ColorWipe />
+      <Confetti />
       <Stickers />
       <Punch />
       <Captions />
