@@ -618,6 +618,6 @@ const CTX = (() => {
         currentCardCount, redeemReward, streak, setReading, updatePage,
         renderCard, renderChips, openScanner, closeScanner, useBackend, refreshReward, Staff,
         // piezas internas que usa firebase-backend.js
-        _internal: { setState, blankData, pickColor, validateRegistration, normUser, dayString, state },
+        _internal: { setState, blankData, pickColor, validateRegistration, normUser, dayString, state, getBackend: () => backend },
     };
 })();

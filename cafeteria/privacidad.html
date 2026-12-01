@@ -23,9 +23,10 @@
             <nav class="nav-links" aria-label="Principal">
                 <a href="clasico.html" class="nav-pill">Inicio</a>
                 <a href="marca.html" class="nav-pill">La Marca</a>
-                <a href="carta.html" class="nav-pill">Nuestra Carta</a>
+                <a href="carta.html" class="nav-pill">Carta</a>
                 <a href="delivery.html" class="nav-pill">Delivery</a>
                 <a href="biblioteca.html" class="nav-pill">Biblioteca</a>
+                <a href="foro.html" class="nav-pill">Foro</a>
                 <a href="noticias.html" class="nav-pill">Noticias</a>
             </nav>
             <div class="nav-actions">
@@ -83,6 +84,14 @@
                         </ul>
                     </article>
                     <article>
+                        <h3>Si participas en la comunidad</h3>
+                        <ul>
+                            <li>Los mensajes del chat de la comunidad y lo que publiques o comentes en el foro.</li>
+                            <li><strong>Son públicos:</strong> cualquier visitante puede verlos junto a tu nombre y tu @usuario.</li>
+                            <li>Los "me gusta" y los reportes que hagas (los reportes solo los ve el personal).</li>
+                        </ul>
+                    </article>
+                    <article>
                         <h3>Si haces un pedido</h3>
                         <ul>
                             <li>Nombre, teléfono, dirección de entrega y forma de pago.</li>
@@ -93,7 +102,7 @@
                         <h3>Lo que no recogemos</h3>
                         <ul>
                             <li>La cámara solo se usa en tu celular para leer el código QR: no guardamos ni enviamos imágenes.</li>
-                            <li>Los mensajes del chat se quedan en tu navegador; no se envían a ningún servidor.</li>
+                            <li>Las preguntas al asistente automático del chat se quedan en tu navegador; no se envían a ningún servidor.</li>
                             <li>No usamos publicidad ni herramientas de seguimiento.</li>
                             <li>No vendemos ni compartimos tus datos con fines comerciales.</li>
                         </ul>
@@ -107,6 +116,7 @@
                     <li>Crear y mantener tu cuenta y tu perfil.</li>
                     <li>Llevar tu cartilla de sellos, limitarla a un sello por día y entregarte tu premio.</li>
                     <li>Guardar tu avance de lectura en la biblioteca virtual.</li>
+                    <li>Mostrar tus mensajes y publicaciones en el chat de la comunidad y en el foro, y moderarlos para mantener un espacio respetuoso.</li>
                     <li>Atender tus pedidos de delivery y tus consultas.</li>
                     <li>Proteger la web contra el mal uso, por ejemplo intentos de sellar más de una vez al día.</li>
                 </ul>
@@ -138,7 +148,7 @@
 
             <section id="tiempo">
                 <h2>6. Por cuánto tiempo los conservamos</h2>
-                <p>Guardamos los datos de tu cuenta mientras la mantengas activa. Si pides eliminarla, borramos tu cuenta y tus datos en un plazo razonable, salvo lo que debamos conservar por obligación legal.</p>
+                <p>Puedes borrar tus mensajes y publicaciones en cualquier momento. El personal puede ocultar contenido ofensivo o reportado. Guardamos los datos de tu cuenta mientras la mantengas activa. Si pides eliminarla, borramos tu cuenta y tus datos en un plazo razonable, salvo lo que debamos conservar por obligación legal.</p>
             </section>
 
             <section id="derechos">
@@ -210,6 +220,8 @@
     <script src="firebase-config.js"></script>
     <script src="app.js"></script>
     <script src="carousel.js"></script>
+    <script src="community.js"></script>
+    <script src="chatroom.js"></script>
     <script type="module" src="firebase-backend.js"></script>
     <script>CTX.ready.then(function () { document.getElementById("localModeNote").hidden = CTX.mode() !== "local"; });</script>
 </body>

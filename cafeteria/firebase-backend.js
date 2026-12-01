@@ -49,6 +49,8 @@ async function start() {
         "auth/popup-closed-by-user": "Cerraste la ventana de Google antes de terminar.",
         "auth/network-request-failed": "Sin conexión. Revisa tu internet.",
         "permission-denied": "El servidor rechazó la operación.",
+        "failed-precondition": "Estamos preparando el foro y el chat en el servidor. Vuelve a intentarlo en unos minutos.",
+        "unavailable": "Sin conexión con el servidor. Revisa tu internet.",
     };
     const friendly = (err) => new Error(ERR[err?.code] || err?.message || "Ocurrió un error.");
 
@@ -86,6 +88,17 @@ async function start() {
         await F.setDoc(userRef(fbUser.uid), profile);
         return loadUser(fbUser);
     }
+
+    const ms = (ts) => (ts && typeof ts.toMillis === "function" ? ts.toMillis() : Date.now());
+    const toMsg = (d) => { const m = d.data(); return { id: d.id, uid: m.uid, name: m.name, username: m.username, color: m.color, staff: !!m.staff, text: m.text, at: ms(m.at), reports: m.reports || 0 }; };
+    const toPost = (d) => { const p = d.data(); return { id: d.id, uid: p.uid, name: p.name, username: p.username, color: p.color, staff: !!p.staff, topic: p.topic, title: p.title, text: p.text, createdAt: ms(p.createdAt), likeCount: p.likeCount || 0, commentCount: p.commentCount || 0, reports: p.reports || 0 }; };
+    const toComment = (d) => { const c = d.data(); return { id: d.id, uid: c.uid, name: c.name, username: c.username, color: c.color, staff: !!c.staff, text: c.text, createdAt: ms(c.createdAt) }; };
+    // Un rechazo de las reglas al publicar casi siempre es el límite de frecuencia
+    const communityError = (e) => {
+        if (e && (e.code === "gone" || e.code === "dup")) return e;
+        if (e && e.code === "permission-denied") return Object.assign(new Error("Espera unos segundos antes de volver a publicar."), { code: "rate" });
+        return friendly(e);
+    };
 
     let pendingProfile = null;
 
@@ -215,6 +228,117 @@ async function start() {
                 throw friendly(err);
             }
         },
+        // ---------- Comunidad: chat y foro (tiempo real) ----------
+        community: {
+            listenChat(cb, onError) {
+                const qy = F.query(F.collection(db, "chat"), F.where("hidden", "==", false), F.orderBy("at", "desc"), F.limit(80));
+                return F.onSnapshot(qy, (snap) => {
+                    cb(snap.docs.map((d) => toMsg(d)).reverse());
+                }, (err) => { console.error(err); onError && onError(friendly(err)); });
+            },
+            async sendChat(text) {
+                const me = state.user;
+                const staff = await backend.isStaff();
+                const batch = F.writeBatch(db);
+                batch.update(userRef(me.uid), { lastChatAt: F.serverTimestamp() });
+                batch.set(F.doc(F.collection(db, "chat")), {
+                    uid: me.uid, name: me.name, username: me.username, color: me.color || "", staff,
+                    text, at: F.serverTimestamp(), hidden: false, reports: 0,
+                });
+                await batch.commit().catch((e) => { throw communityError(e); });
+            },
+            async hideChat(id) {
+                await F.updateDoc(F.doc(db, "chat", id), { hidden: true }).catch((e) => { throw communityError(e); });
+            },
+            async reportChat(id) {
+                await F.runTransaction(db, async (tx) => {
+                    const ref = F.doc(db, "chat", id);
+                    const rep = F.doc(db, "chat", id, "reports", state.user.uid);
+                    const [snap, mine] = await Promise.all([tx.get(ref), tx.get(rep)]);
+                    if (!snap.exists()) throw Object.assign(new Error("Ese mensaje ya no está disponible."), { code: "gone" });
+                    if (mine.exists()) throw Object.assign(new Error("Ya reportaste este mensaje."), { code: "dup" });
+                    tx.set(rep, { at: F.serverTimestamp() });
+                    tx.update(ref, { reports: (snap.data().reports || 0) + 1 });
+                }).catch((e) => { throw communityError(e); });
+            },
+            listenPosts(topic, max, cb, onError) {
+                const parts = [F.collection(db, "posts")];
+                if (topic && topic !== "todos") parts.push(F.where("topic", "==", topic));
+                parts.push(F.where("hidden", "==", false), F.orderBy("createdAt", "desc"), F.limit(max));
+                return F.onSnapshot(F.query(...parts), (snap) => {
+                    cb(snap.docs.map((d) => toPost(d)), snap.docs.length >= max);
+                }, (err) => { console.error(err); onError && onError(friendly(err)); });
+            },
+            async createPost({ topic, title, text }) {
+                const me = state.user;
+                const staff = await backend.isStaff();
+                const batch = F.writeBatch(db);
+                batch.update(userRef(me.uid), { lastPostAt: F.serverTimestamp() });
+                const ref = F.doc(F.collection(db, "posts"));
+                batch.set(ref, {
+                    uid: me.uid, name: me.name, username: me.username, color: me.color || "", staff,
+                    topic, title, text, createdAt: F.serverTimestamp(), likeCount: 0, commentCount: 0, reports: 0, hidden: false,
+                });
+                await batch.commit().catch((e) => { throw communityError(e); });
+                return ref.id;
+            },
+            async isLiked(postId) {
+                if (!state.user) return false;
+                const snap = await F.getDoc(F.doc(db, "posts", postId, "likes", state.user.uid)).catch(() => null);
+                return !!snap && snap.exists();
+            },
+            async toggleLike(postId) {
+                return F.runTransaction(db, async (tx) => {
+                    const ref = F.doc(db, "posts", postId);
+                    const like = F.doc(db, "posts", postId, "likes", state.user.uid);
+                    const [snap, mine] = await Promise.all([tx.get(ref), tx.get(like)]);
+                    if (!snap.exists()) throw Object.assign(new Error("Esa publicación ya no está disponible."), { code: "gone" });
+                    const count = snap.data().likeCount || 0;
+                    if (mine.exists()) { tx.delete(like); tx.update(ref, { likeCount: count - 1 }); return false; }
+                    tx.set(like, { at: F.serverTimestamp() });
+                    tx.update(ref, { likeCount: count + 1 });
+                    return true;
+                }).catch((e) => { throw communityError(e); });
+            },
+            async reportPost(postId) {
+                await F.runTransaction(db, async (tx) => {
+                    const ref = F.doc(db, "posts", postId);
+                    const rep = F.doc(db, "posts", postId, "reports", state.user.uid);
+                    const [snap, mine] = await Promise.all([tx.get(ref), tx.get(rep)]);
+                    if (!snap.exists()) throw Object.assign(new Error("Esa publicación ya no está disponible."), { code: "gone" });
+                    if (mine.exists()) throw Object.assign(new Error("Ya reportaste esta publicación."), { code: "dup" });
+                    tx.set(rep, { at: F.serverTimestamp() });
+                    tx.update(ref, { reports: (snap.data().reports || 0) + 1 });
+                }).catch((e) => { throw communityError(e); });
+            },
+            async hidePost(postId) {
+                await F.updateDoc(F.doc(db, "posts", postId), { hidden: true }).catch((e) => { throw communityError(e); });
+            },
+            listenComments(postId, cb, onError) {
+                const qy = F.query(F.collection(db, "posts", postId, "comments"), F.where("hidden", "==", false), F.orderBy("createdAt", "asc"), F.limit(200));
+                return F.onSnapshot(qy, (snap) => cb(snap.docs.map((d) => toComment(d))), (err) => { console.error(err); onError && onError(friendly(err)); });
+            },
+            async addComment(postId, text) {
+                const me = state.user;
+                const staff = await backend.isStaff();
+                await F.runTransaction(db, async (tx) => {
+                    const ref = F.doc(db, "posts", postId);
+                    const snap = await tx.get(ref);
+                    if (!snap.exists()) throw Object.assign(new Error("Esa publicación ya no está disponible."), { code: "gone" });
+                    const cref = F.doc(F.collection(db, "posts", postId, "comments"));
+                    tx.set(cref, {
+                        uid: me.uid, name: me.name, username: me.username, color: me.color || "", staff,
+                        text, createdAt: F.serverTimestamp(), hidden: false,
+                    });
+                    tx.update(ref, { commentCount: (snap.data().commentCount || 0) + 1, lastCommentId: cref.id });
+                    tx.update(userRef(me.uid), { lastCommentAt: F.serverTimestamp() });
+                }).catch((e) => { throw communityError(e); });
+            },
+            async hideComment(postId, cid) {
+                await F.updateDoc(F.doc(db, "posts", postId, "comments", cid), { hidden: true }).catch((e) => { throw communityError(e); });
+            },
+        },
+
         async addActivity(entry) {
             const clean = Object.fromEntries(Object.entries(entry).filter(([, v]) => v !== undefined));
             await F.addDoc(F.collection(db, "users", state.user.uid, "activity"), clean).catch((e) => console.error(e));

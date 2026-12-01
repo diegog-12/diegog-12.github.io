@@ -141,6 +141,21 @@ para que los QR apunten a tu web publicada.
 
 Para quitarle el permiso, borra su documento de `staff`.
 
+### Chat de la comunidad y foro
+
+- La primera vez que ejecutas `firebase deploy`, Firebase crea los **índices** del foro y del chat.
+  Tardan unos minutos: mientras tanto, esas secciones muestran
+  "Estamos preparando el foro y el chat…". Puedes ver el avance en
+  Firestore Database → pestaña **Índices**.
+- El **personal de caja** (colección `staff`) es también el equipo de moderación:
+  sus mensajes llevan la insignia **Contexto** y ve los botones **Ocultar** y la cantidad
+  de **reportes** de cada mensaje o publicación.
+- Cada persona puede borrar sus propios mensajes, publicaciones y comentarios.
+- Límites contra spam (los aplica el servidor): 1 mensaje de chat cada 3 segundos,
+  1 publicación por minuto y 1 comentario cada 10 segundos por cuenta.
+- Revisa el foro y el chat con frecuencia, sobre todo al inicio. Lo que se publica
+  ahí es visible para todos y eres responsable de moderarlo.
+
 ### Comprobar que todo funciona
 
 - En **Mi perfil** aparece **Continuar con Google** y el registro pide correo.
@@ -171,6 +186,9 @@ Protegido por el servidor:
 - Los premios solo se crean con 8 sellos reales; cada sello sirve para un solo premio
   y solo el personal autorizado puede marcarlos como entregados (una vez).
 - Nadie puede ver ni cambiar los datos de otra persona. Los usuarios son únicos.
+- En el chat y el foro nadie puede publicar con el nombre de otro, fingir la insignia
+  del personal, inflar los "me gusta" o los reportes, ni saltarse los límites de frecuencia.
+  Solo el personal puede ocultar lo que publican otras personas.
 - Las contraseñas las guarda Google (con recuperación por correo).
 
 No protegido todavía:

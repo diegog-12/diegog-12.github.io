@@ -25,6 +25,139 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/users/$(uid)/stamps/$(string(day)));
     }
 
+    // ---------- Comunidad: chat y foro ----------
+    function me() { return get(userDoc(request.auth.uid)).data; }
+    function textOk(t, minLen, maxLen) { return t is string && t.size() >= minLen && t.size() <= maxLen; }
+    // Identidad copiada del perfil: nadie puede publicar con el nombre de otro
+    function identityOk(d) {
+      return d.uid == request.auth.uid
+        && d.username == me().username
+        && d.name == me().name
+        && d.color == me().get('color', '')
+        && d.staff == isStaff();
+    }
+    // Límite de frecuencia: el campo del perfil se actualiza en la misma operación
+    function cooledDown(field, seconds) {
+      return me().get(field, timestamp.value(0)) < request.time - duration.value(seconds, 's')
+        && getAfter(userDoc(request.auth.uid)).data[field] == request.time;
+    }
+    function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function topicOk(t) { return t in ['libros', 'cafe', 'noticias', 'sugerencias']; }
+
+    // Chat de la comunidad (sala pública)
+    match /chat/{id} {
+      allow read: if resource.data.hidden == false || isStaff();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'username', 'color', 'staff', 'text', 'at', 'hidden', 'reports'])
+        && identityOk(request.resource.data)
+        && textOk(request.resource.data.text, 1, 500)
+        && request.resource.data.at == request.time
+        && request.resource.data.hidden == false
+        && request.resource.data.reports == 0
+        && cooledDown('lastChatAt', 3);
+      allow update: if signedIn() && (
+        (isStaff() && onlyKeys(['hidden']))
+        || (resource.data.uid == request.auth.uid && onlyKeys(['hidden']) && request.resource.data.hidden == true)
+        || (onlyKeys(['reports'])
+            && request.resource.data.reports == resource.data.reports + 1
+            && !exists(/databases/$(database)/documents/chat/$(id)/reports/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/chat/$(id)/reports/$(request.auth.uid)))
+      );
+      allow delete: if false;
+
+      match /reports/{uid} {
+        allow get: if isOwner(uid) || isStaff();
+        allow list: if isStaff();
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/chat/$(id)).data.reports == get(/databases/$(database)/documents/chat/$(id)).data.reports + 1;
+        allow update, delete: if false;
+      }
+    }
+
+    // Foro
+    match /posts/{id} {
+      allow read: if resource.data.hidden == false || isStaff();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'username', 'color', 'staff', 'topic', 'title', 'text', 'createdAt', 'likeCount', 'commentCount', 'reports', 'hidden'])
+        && identityOk(request.resource.data)
+        && topicOk(request.resource.data.topic)
+        && textOk(request.resource.data.title, 3, 120)
+        && textOk(request.resource.data.text, 1, 2000)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.likeCount == 0
+        && request.resource.data.commentCount == 0
+        && request.resource.data.reports == 0
+        && request.resource.data.hidden == false
+        && cooledDown('lastPostAt', 60);
+      allow update: if signedIn() && (
+        // me gusta: el contador cambia de a 1 junto con el documento likes/{uid}
+        (onlyKeys(['likeCount'])
+          && ((request.resource.data.likeCount == resource.data.likeCount + 1
+                && !exists(/databases/$(database)/documents/posts/$(id)/likes/$(request.auth.uid))
+                && existsAfter(/databases/$(database)/documents/posts/$(id)/likes/$(request.auth.uid)))
+            || (request.resource.data.likeCount == resource.data.likeCount - 1
+                && exists(/databases/$(database)/documents/posts/$(id)/likes/$(request.auth.uid))
+                && !existsAfter(/databases/$(database)/documents/posts/$(id)/likes/$(request.auth.uid)))))
+        // comentario nuevo: el contador sube de a 1 junto con el comentario
+        || (onlyKeys(['commentCount', 'lastCommentId'])
+          && request.resource.data.commentCount == resource.data.commentCount + 1
+          && !exists(/databases/$(database)/documents/posts/$(id)/comments/$(request.resource.data.lastCommentId))
+          && existsAfter(/databases/$(database)/documents/posts/$(id)/comments/$(request.resource.data.lastCommentId)))
+        // reporte: una vez por persona
+        || (onlyKeys(['reports'])
+          && request.resource.data.reports == resource.data.reports + 1
+          && !exists(/databases/$(database)/documents/posts/$(id)/reports/$(request.auth.uid))
+          && existsAfter(/databases/$(database)/documents/posts/$(id)/reports/$(request.auth.uid)))
+        // moderación del personal / el autor borra su publicación
+        || (isStaff() && onlyKeys(['hidden']))
+        || (resource.data.uid == request.auth.uid && onlyKeys(['hidden']) && request.resource.data.hidden == true)
+      );
+      allow delete: if false;
+
+      match /likes/{uid} {
+        allow get: if true;
+        allow list: if false;
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/posts/$(id)).data.likeCount == get(/databases/$(database)/documents/posts/$(id)).data.likeCount + 1;
+        allow delete: if isOwner(uid)
+          && getAfter(/databases/$(database)/documents/posts/$(id)).data.likeCount == get(/databases/$(database)/documents/posts/$(id)).data.likeCount - 1;
+        allow update: if false;
+      }
+
+      match /reports/{uid} {
+        allow get: if isOwner(uid) || isStaff();
+        allow list: if isStaff();
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/posts/$(id)).data.reports == get(/databases/$(database)/documents/posts/$(id)).data.reports + 1;
+        allow update, delete: if false;
+      }
+
+      match /comments/{cid} {
+        allow read: if resource.data.hidden == false || isStaff();
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'username', 'color', 'staff', 'text', 'createdAt', 'hidden'])
+          && identityOk(request.resource.data)
+          && textOk(request.resource.data.text, 1, 1000)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.hidden == false
+          && get(/databases/$(database)/documents/posts/$(id)).data.hidden == false
+          && getAfter(/databases/$(database)/documents/posts/$(id)).data.commentCount == get(/databases/$(database)/documents/posts/$(id)).data.commentCount + 1
+          && getAfter(/databases/$(database)/documents/posts/$(id)).data.lastCommentId == cid
+          && cooledDown('lastCommentAt', 10);
+        allow update: if signedIn() && (
+          (isStaff() && onlyKeys(['hidden']))
+          || (resource.data.uid == request.auth.uid && onlyKeys(['hidden']) && request.resource.data.hidden == true)
+        );
+        allow delete: if false;
+      }
+    }
+
     match /staff/{uid} {
       allow get: if isOwner(uid);
       allow list, write: if false;
@@ -100,7 +233,10 @@ service cloud.firestore {
         && request.resource.data.created == resource.data.created
         && request.resource.data.redeemedStamps is int
         && request.resource.data.redeemedStamps >= resource.data.redeemedStamps
-        && request.resource.data.get('lastRewardDay', 0) >= resource.data.get('lastRewardDay', 0);
+        && request.resource.data.get('lastRewardDay', 0) >= resource.data.get('lastRewardDay', 0)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastChatAt']) || request.resource.data.lastChatAt == request.time)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastPostAt']) || request.resource.data.lastPostAt == request.time)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastCommentAt']) || request.resource.data.lastCommentAt == request.time);
 
       allow delete: if false;
 
