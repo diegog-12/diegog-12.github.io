@@ -3196,3 +3196,8 @@ body.overlay-open .chat-nudge {
 @media (prefers-reduced-motion: reduce) {
     .mc-card { transition: opacity 0.2s; }
 }
+
+/* reto: modo práctica */
+.reto-play.is-practice { box-shadow: 10px 10px 0 var(--teal); }
+.reto-play.is-practice #retoMode { color: var(--teal); }
+.reto-out .btn { margin-top: 1rem; }

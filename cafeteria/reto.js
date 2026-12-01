@@ -12,15 +12,47 @@
         $("retoProduct").innerHTML = `${productArt(product, "reto-product-art")}<span>Reto de tu <strong>${CTX.esc(product.name)}</strong></span>`;
     }
 
-    // Pregunta: cambia cada día y con cada intento; evita repetir la anterior
+    /* ---------- preguntas al azar, sin repetir ----------
+       Cada persona recorre el banco completo en orden aleatorio antes de
+       volver a ver una pregunta. La pregunta en pantalla queda fija hasta
+       responderla (recargar la página no la cambia). */
+    const who = () => (CTX.current()?.uid || "invitado");
+    const seenKey = () => `ctx_seen_q_${who()}`;
+    const currentKey = () => `ctx_current_q_${who()}`;
+    const readLS = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
+    const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } };
+    const randomInt = (n) => {
+        if (window.crypto?.getRandomValues) return crypto.getRandomValues(new Uint32Array(1))[0] % n;
+        return Math.floor(Math.random() * n);
+    };
+
     function pickQuestion() {
-        const seed = [...(CTX.today() + (product ? product.id : ""))].reduce((a, c) => a + c.charCodeAt(0), 0);
-        const idx = (seed + CTX.attemptsToday() * 5) % QUESTIONS.length;
-        return QUESTIONS[idx];
+        const cur = readLS(currentKey(), null);
+        const pinned = cur && QUESTIONS.find((x) => x.id === cur.id);
+        if (pinned) return pinned;
+        let seen = readLS(seenKey(), []);
+        let pool = QUESTIONS.filter((x) => !seen.includes(x.id));
+        if (!pool.length) { seen = []; writeLS(seenKey(), seen); pool = QUESTIONS.slice(); }
+        const pick = pool[randomInt(pool.length)];
+        writeLS(currentKey(), { id: pick.id });
+        return pick;
     }
+    function markSeen(id) {
+        const seen = readLS(seenKey(), []);
+        if (!seen.includes(id)) seen.push(id);
+        writeLS(seenKey(), seen);
+        try { localStorage.removeItem(currentKey()); } catch { /* sin almacenamiento */ }
+    }
+    const seenCount = () => readLS(seenKey(), []).length;
+
+    // Modo práctica: después de ganar el sello del día o de usar los intentos
+    let practice = false;
+    const wonToday = () => CTX.stampedToday() || sessionStorage.getItem("ctx_pending_stamp") === CTX.today();
+    const isPractice = () => practice || CTX.attemptsLeft() <= 0 || wonToday();
 
     let q = null;
     let answered = false;
+    let mode = "reto";
 
     function showQuestion() {
         answered = false;
@@ -28,17 +60,22 @@
         $("retoResult").hidden = true;
         $("retoStamp").className = "stamp";
         const left = CTX.attemptsLeft();
-        if (left <= 0) {
+        if (left <= 0 && !practice) {
             $("retoQuestion").hidden = true;
             $("retoOut").hidden = false;
             return;
         }
+        mode = isPractice() ? "practica" : "reto";
         $("retoQuestion").hidden = false;
         $("retoOut").hidden = true;
+        $("retoQuestion").classList.toggle("is-practice", mode === "practica");
         q = pickQuestion();
         $("retoClaim").textContent = `“${q.claim}”`;
         $("retoClaim").classList.remove("swap"); void $("retoClaim").offsetWidth; $("retoClaim").classList.add("swap");
-        $("retoAttempts").textContent = `${left} intento${left === 1 ? "" : "s"} hoy`;
+        $("retoMode").textContent = mode === "practica" ? "Modo práctica · no suma sellos" : "Reto del día";
+        $("retoAttempts").textContent = mode === "practica"
+            ? `${Math.min(seenCount() + 1, QUESTIONS.length)} de ${QUESTIONS.length} preguntas`
+            : `${left} intento${left === 1 ? "" : "s"} hoy`;
         document.querySelectorAll("[data-answer]").forEach((b) => { b.disabled = false; b.classList.remove("chosen"); });
         $("factSearch").value = "";
         $("factSearch").placeholder = `Ej. ${q.search}`;
@@ -51,7 +88,8 @@
         $("retoQuestion").classList.add("answered");
         const guess = btn.dataset.answer === "true";
         const correct = guess === q.answer;
-        CTX.useAttempt();
+        markSeen(q.id);
+        if (mode === "reto") CTX.useAttempt();
         document.querySelectorAll("[data-answer]").forEach((b) => { b.disabled = true; b.classList.toggle("chosen", b === btn); });
 
         const stamp = $("retoStamp");
@@ -60,18 +98,21 @@
         void stamp.offsetWidth;
         stamp.classList.add("show");
 
-        const res = await CTX.recordAnswer(q, correct);
+        const res = mode === "reto" ? await CTX.recordAnswer(q, correct) : { stamped: false, practice: true };
         $("retoVerdict").textContent = correct ? "¡Buen criterio! Acertaste." : "Esta vez no. Así se verifica:";
         $("retoVerdict").className = `reto-verdict ${correct ? "ok" : "ko"}`;
         $("retoExplain").textContent = q.explain;
 
         const next = $("retoNext");
         const left = CTX.attemptsLeft();
-        next.hidden = correct || left <= 0;
-        next.textContent = `Intentar otra pregunta (${left} restante${left === 1 ? "" : "s"})`;
+        const nextIsPractice = isPractice();
+        next.hidden = false;
+        next.textContent = nextIsPractice ? "Practicar con otra pregunta" : `Intentar otra pregunta (${left} restante${left === 1 ? "" : "s"})`;
 
         const note = $("stampNote");
-        if (correct) {
+        if (res.practice) {
+            note.textContent = correct ? "¡Bien! En modo práctica tus respuestas no suman sellos, pero sí entrenan tu criterio." : "En modo práctica puedes equivocarte sin perder nada. Usa el buscador para verificar.";
+        } else if (correct) {
             if (res.needsLogin) {
                 note.innerHTML = `Ganaste un sello. <a href="perfil.html?volver=reto">Inicia sesión o crea tu cuenta</a> para guardarlo en tu cartilla.`;
             } else if (res.stamped) {
@@ -84,7 +125,7 @@
                 note.innerHTML = `Ya ganaste tu sello de hoy. ¡Vuelve mañana por otro!`;
             }
         } else {
-            note.textContent = left > 0 ? "Usa el buscador de abajo para verificar y vuelve a intentarlo." : "Se acabaron tus intentos de hoy. Vuelve mañana por un nuevo reto.";
+            note.textContent = left > 0 ? "Usa el buscador de abajo para verificar y vuelve a intentarlo." : "Se acabaron tus intentos de hoy para ganar sello. Puedes seguir practicando con otras preguntas.";
         }
         $("retoResult").hidden = false;
         CTX.renderCard($("cartilla"), { animateLast: !!res.stamped });
@@ -93,7 +134,8 @@
         $("retoResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }));
 
-    $("retoNext").addEventListener("click", showQuestion);
+    $("retoNext").addEventListener("click", () => { if (isPractice()) practice = true; showQuestion(); });
+    $("retoPractice").addEventListener("click", () => { practice = true; showQuestion(); });
 
     /* ---------- buscador para verificar ---------- */
 
@@ -130,5 +172,6 @@
         if ($("factSearch").value.trim()) window.open($("lnkFactCheck").href, "_blank", "noopener");
     });
 
+    $("bankSize").textContent = QUESTIONS.length;
     CTX.ready.then(() => { CTX.renderCard($("cartilla")); showQuestion(); });
 })();

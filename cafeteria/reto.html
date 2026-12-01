@@ -42,10 +42,10 @@
             <section class="app-main">
                 <p class="reto-product" id="retoProduct" hidden></p>
                 <h1 class="app-title">¿Real o falso?</h1>
-                <p class="app-lead">Lee la afirmación y decide. Si aciertas, ganas un sello en tu cartilla (uno por día).</p>
+                <p class="app-lead">Te toca una pregunta al azar de nuestro banco de <b id="bankSize">103</b>. Si aciertas, ganas un sello en tu cartilla (uno por día) y después puedes seguir practicando.</p>
 
                 <div class="reto-card reto-play" id="retoQuestion">
-                    <div class="reto-meta"><span>Reto del día</span><span id="retoAttempts"></span></div>
+                    <div class="reto-meta"><span id="retoMode">Reto del día</span><span id="retoAttempts"></span></div>
                     <p class="reto-claim" id="retoClaim">Cargando…</p>
                     <div class="reto-actions">
                         <button type="button" class="btn btn-primary" data-answer="true">Es real</button>
@@ -63,7 +63,8 @@
 
                 <div class="reto-out" id="retoOut" hidden>
                     <h2>Se acabaron tus intentos de hoy</h2>
-                    <p>Vuelve mañana por un nuevo reto. Mientras tanto, usa el buscador para seguir verificando.</p>
+                    <p>Mañana tendrás un nuevo reto para ganar tu sello. Mientras tanto, puedes seguir practicando con otras preguntas del banco (no suman sellos).</p>
+                    <button type="button" class="btn btn-primary" id="retoPractice">Seguir practicando</button>
                 </div>
 
                 <section class="verify" aria-labelledby="verifyTitle">

@@ -625,23 +625,12 @@ if (showcase) {
 /* ---------- Reto del día ---------- */
 
 // Edita, agrega o cambia estos retos cuando quieras.
-const RETOS = [
-    {
-        claim: "Una noticia con miles de “me gusta” y compartidos es más confiable.",
-        answer: false,
-        explain: "La popularidad no prueba nada. Revisa quién la publica, la fecha y si otros medios serios la confirman.",
-    },
-    {
-        claim: "El grano de café es la semilla de un fruto rojo llamado cereza de café.",
-        answer: true,
-        explain: "Así es: cada cereza guarda normalmente dos semillas, que luego se secan y se tuestan.",
-    },
-    {
-        claim: "Si un titular te indigna mucho, conviene compartirlo rápido para avisar a todos.",
-        answer: false,
-        explain: "Los titulares que provocan emociones fuertes son el formato favorito de la desinformación. Pausa, lee completo y verifica antes de compartir.",
-    },
-];
+// 3 preguntas al azar del banco de content.js (cambian en cada visita)
+const RETOS = (() => {
+    const pool = (typeof QUESTIONS !== "undefined" ? QUESTIONS : []).slice();
+    for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
+    return pool.slice(0, 3);
+})();
 
 const retoCard = document.getElementById("retoCard");
 if (retoCard) {
