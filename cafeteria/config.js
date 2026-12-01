@@ -20,6 +20,16 @@ const SITE = {
     // Usuario de Instagram sin "@". Vacío = no se muestra.
     instagram: "",
 
+    // Cartilla de sellos: cuántos sellos se necesitan y qué se gana al completarla.
+    // ⚠️ Decide tú el premio real; este es solo un ejemplo.
+    loyalty: {
+        stamps: 8,
+        reward: "1 café de la casa gratis",
+    },
+
+    // Cuántas preguntas puede intentar una persona por día si se equivoca.
+    quizAttemptsPerDay: 3,
+
     hours: [
         { days: "Lunes a sábado", time: "8:00 a. m. – 9:30 p. m." },
         { days: "Domingo", time: "Cerrado" },

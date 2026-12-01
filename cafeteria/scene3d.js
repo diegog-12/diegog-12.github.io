@@ -571,6 +571,7 @@ async function start() {
         ctx.fillText("de 5% a 10% de descuento", w / 2, 860);
     });
     phone.add(mesh(new THREE.PlaneGeometry(1.8, 3.4), new THREE.MeshStandardMaterial({ map: qrTex, roughness: 0.6 }), { z: 0.115, cast: false }));
+    clickables.push({ object: phone, label: "Escanéame", hint: "Toca para abrir el escáner", onClick: () => { if (typeof CTX !== "undefined") CTX.openScanner(); } });
     // fichas de verdadero / falso
     const badge = (color, draw) => {
         const tex = canvasTexture(256, 256, (ctx, w, h) => {

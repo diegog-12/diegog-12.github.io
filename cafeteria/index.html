@@ -33,10 +33,14 @@
                 <a href="#carta" class="nav-pill" data-station-link="carta">Carta</a>
                 <a href="#delivery" class="nav-pill" data-station-link="delivery">Delivery</a>
                 <a href="#visitanos" class="nav-pill" data-station-link="visitanos">Visítanos</a>
+                <a href="noticias.html" class="nav-pill">Noticias</a>
             </nav>
-            <button class="cart-btn" id="openCartBtn" aria-controls="cartDrawer" aria-expanded="false">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Pedido <span class="cart-count" id="cartCount">0</span>
-            </button>
+            <div class="nav-actions">
+                <a class="profile-chip" data-profile-chip href="perfil.html">Ingresar</a>
+                <button class="cart-btn" id="openCartBtn" aria-controls="cartDrawer" aria-expanded="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Pedido <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -44,7 +48,7 @@
         <a href="#inicio" data-station-link="inicio"><span class="sr-only">Inicio</span><i></i><b>Inicio</b></a>
         <a href="#marca" data-station-link="marca"><span class="sr-only">La Marca</span><i></i><b>La Marca</b></a>
         <a href="#carta" data-station-link="carta"><span class="sr-only">Carta</span><i></i><b>Carta</b></a>
-        <a href="#reto" data-station-link="reto"><span class="sr-only">Reto</span><i></i><b>Reto</b></a>
+        <a href="#reto" data-station-link="reto"><span class="sr-only">Escanéame</span><i></i><b>Escanéame</b></a>
         <a href="#delivery" data-station-link="delivery"><span class="sr-only">Delivery</span><i></i><b>Delivery</b></a>
         <a href="#visitanos" data-station-link="visitanos"><span class="sr-only">Visítanos</span><i></i><b>Visítanos</b></a>
     </nav>
@@ -102,27 +106,24 @@
         </section>
 
         <section class="scene" id="reto" data-station="reto" data-side="right">
-            <div class="panel panel-reto">
-                <h2>¿Real o falso?</h2>
-                <p class="panel-lead">Así funcionan los QR de nuestras tazas: lees una afirmación y decides.</p>
-                <div class="reto-card" id="retoCard">
-                <div class="reto-meta">
-                    <span id="retoCount">Reto 1 de 3</span>
-                    <span class="reto-progress" id="retoProgress" aria-hidden="true"></span>
+            <div class="panel panel-scan">
+                <h2>Escanéame</h2>
+                <p class="panel-lead">Cada taza y empaque trae un QR. Escanéalo, responde si el dato es real o falso y gana un sello en tu cartilla. Puedes sumar uno por día.</p>
+                <div class="scan-hero">
+                    <button type="button" class="scan-big" data-open-scanner>
+                        <span class="scan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
+                        <span><strong>Abrir escáner</strong><small>Usa la cámara de tu celular</small></span>
+                    </button>
                 </div>
-                <p class="reto-claim" id="retoClaim">Cargando reto…</p>
-                <div class="reto-actions">
-                    <button type="button" class="btn btn-primary" data-answer="true">Es real</button>
-                    <button type="button" class="btn btn-secondary" data-answer="false">Es falso</button>
+                <div class="scan-links">
+                    <a class="btn btn-secondary" href="reto.html">Jugar sin QR</a>
+                    <a class="btn btn-secondary" href="perfil.html">Ver mi cartilla</a>
                 </div>
-                <div class="reto-result" id="retoResult" aria-live="polite" hidden>
-                    <span class="reto-verdict" id="retoVerdict"></span>
-                    <span></span>
-                    <p class="reto-explain" id="retoExplain"></p>
-                    <button type="button" class="btn btn-secondary" id="retoNext">Siguiente reto <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-                </div>
-                <span class="stamp" id="retoStamp" aria-hidden="true"></span>
-            </div>
+                <ol class="scan-steps">
+                    <li><b>1</b> Escanea el QR de tu producto</li>
+                    <li><b>2</b> Responde: ¿real o falso?</li>
+                    <li><b>3</b> Acierta y suma un sello (1 por día)</li>
+                </ol>
             </div>
         </section>
 
@@ -237,9 +238,12 @@
         </div>
     </div>
 
+
     <script src="config.js"></script>
     <script src="products.js"></script>
+    <script src="content.js"></script>
     <script src="script.js"></script>
+    <script src="app.js"></script>
     <script>
         // si el 3D no carga en 6 s, la página sigue funcionando sin él
         setTimeout(function () {

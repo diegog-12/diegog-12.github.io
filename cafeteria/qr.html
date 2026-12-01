@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contexto | Códigos QR</title>
+    <meta name="description" content="Códigos QR de Contexto para imprimir y pegar en tazas y empaques.">
+    <meta name="theme-color" content="#5C2809">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,0..100,0..1;1,9..144,500..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand-nav">
+                <span class="coffee-dot"></span>
+                <span>Contexto</span>
+            </a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="clasico.html" class="nav-pill">Inicio</a>
+                <a href="marca.html" class="nav-pill">La Marca</a>
+                <a href="carta.html" class="nav-pill">Nuestra Carta</a>
+                <a href="delivery.html" class="nav-pill">Delivery</a>
+                <a href="noticias.html" class="nav-pill">Noticias</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="profile-chip" data-profile-chip href="perfil.html">Ingresar</a>
+                <button class="cart-btn" id="openCartBtn" aria-controls="cartDrawer" aria-expanded="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Pedido <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-page qr-page">
+        <div class="container">
+            <div class="qr-intro no-print">
+                <h1 class="app-title">QR para imprimir</h1>
+                <p class="app-lead">Un código por producto. Imprímelos y pégalos en tazas, vasos y empaques. Cada uno abre el reto en <b id="qrBase"></b></p>
+                <p class="muted small">Importante: genera e imprime esta página desde tu web ya publicada, para que los QR apunten a tu dirección real.</p>
+                <button type="button" class="btn btn-primary" id="printBtn">Imprimir</button>
+            </div>
+            <div class="qr-grid" id="qrGrid"></div>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="products.js"></script>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="qr.js"></script>
+</body>
+</html>
