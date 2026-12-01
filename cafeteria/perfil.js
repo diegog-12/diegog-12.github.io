@@ -116,6 +116,7 @@
         renderReading(d);
         renderLibrary(d);
         renderFeed(me, d);
+        renderPrivacy();
     }
 
     function renderReading(d) {
@@ -191,6 +192,30 @@
                 </div>
             </li>`).join("") : `<li class="muted">Tu actividad aparecerá aquí.</li>`;
     }
+
+    /* ---------- mis datos (derechos de privacidad) ---------- */
+
+    function renderPrivacy() {
+        const me = CTX.current();
+        if (!me) return;
+        const msg = `Hola, Contexto. Quiero eliminar mi cuenta y mis datos. Mi usuario es @${me.username}${me.email ? ` y mi correo ${me.email}` : ""}.`;
+        $("deleteRequest").href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+        $("wipeLocal").hidden = CTX.mode() !== "local";
+    }
+
+    $("wipeLocal").addEventListener("click", async () => {
+        const me = CTX.current();
+        if (!me || !confirm("Se borrará tu cuenta, tu cartilla y tu actividad de este dispositivo. No se puede deshacer. ¿Continuar?")) return;
+        try {
+            const users = JSON.parse(localStorage.getItem("ctx_users") || "{}");
+            delete users[me.username];
+            localStorage.setItem("ctx_users", JSON.stringify(users));
+            localStorage.removeItem(`ctx_data_${me.username}`);
+        } catch { /* almacenamiento bloqueado */ }
+        await CTX.logout();
+        render();
+        toast("Tus datos se borraron de este dispositivo");
+    });
 
     /* ---------- editar y salir ---------- */
 

@@ -20,6 +20,14 @@ const SITE = {
     // Usuario de Instagram sin "@". Vacío = no se muestra.
     instagram: "",
 
+    // Datos del responsable para el aviso de privacidad (Ley N.° 29733).
+    // ⚠️ Complétalos con los datos reales de tu negocio.
+    legal: {
+        owner: "",   // razón social o nombre del titular, ej. "Contexto Café S.A.C."
+        ruc: "",     // ej. "20123456789"
+        email: "",   // correo para consultas y solicitudes de privacidad
+    },
+
     // Cartilla de sellos: cuántos sellos se necesitan y qué se gana al completarla.
     // ⚠️ Decide tú el premio real; este es solo un ejemplo.
     loyalty: {

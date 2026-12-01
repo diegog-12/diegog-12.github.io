@@ -396,9 +396,17 @@ document.getElementById("closeModalBtn")?.addEventListener("click", closeOrderMo
 
 (function applySiteData() {
     const wa = `https://wa.me/${SITE.whatsapp}`;
+    const siteValue = (path) => path.split(".").reduce((o, k) => (o && o[k] !== undefined ? o[k] : ""), SITE);
     document.querySelectorAll("[data-site]").forEach((el) => {
-        const v = SITE[el.dataset.site];
-        if (v) el.textContent = v; else if (el.dataset.site === "addressDetail") el.hidden = true;
+        const v = siteValue(el.dataset.site);
+        if (v) el.textContent = v;
+        else if (el.dataset.site === "addressDetail") el.hidden = true;
+    });
+    // Bloques que solo se muestran si el dato existe en config.js
+    document.querySelectorAll("[data-site-optional]").forEach((el) => { el.hidden = !siteValue(el.dataset.siteOptional); });
+    document.querySelectorAll("[data-site-mail]").forEach((a) => {
+        const v = siteValue(a.dataset.siteMail);
+        if (v) { a.href = `mailto:${v}`; a.textContent = v; }
     });
     document.querySelectorAll("[data-whatsapp-link]").forEach((a) => (a.href = wa));
     document.querySelectorAll("[data-instagram-link]").forEach((a) => {
