@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contexto | Caja</title>
+    <meta name="description" content="Pantalla de caja de Contexto para validar y entregar premios de la cartilla.">
+    <meta name="theme-color" content="#5C2809">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,0..100,0..1;1,9..144,500..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body class="caja-body">
+
+    <header class="caja-top">
+        <div class="container caja-top-in">
+            <a href="index.html" class="brand-nav"><span class="coffee-dot"></span><span>Contexto</span></a>
+            <span class="caja-badge">Caja</span>
+        </div>
+    </header>
+    <main class="app-page caja-page">
+        <div class="container caja-wrap">
+            <section class="caja-card" id="cajaLocal" hidden>
+                <h1 class="app-title">Caja</h1>
+                <p>La validación de premios necesita <strong>Firebase conectado</strong>, porque el servidor es quien comprueba que el código existe, que tiene sus 8 sellos y que no se usó antes.</p>
+                <p class="muted">Sigue la guía <code>firebase/GUIA-FIREBASE.md</code> y vuelve a abrir esta pantalla.</p>
+            </section>
+
+            <section class="caja-card" id="cajaLogin" hidden>
+                <h1 class="app-title">Caja</h1>
+                <p>Inicia sesión con tu cuenta de personal para validar premios.</p>
+                <a class="btn btn-primary" href="perfil.html?volver=caja">Iniciar sesión</a>
+            </section>
+
+            <section class="caja-card" id="cajaDenied" hidden>
+                <h1 class="app-title">Sin permiso de caja</h1>
+                <p>Esta cuenta todavía no está autorizada para validar premios.</p>
+                <p>Pide al administrador que te autorice con este identificador:</p>
+                <p class="caja-uid" id="deniedUid"></p>
+                <p class="muted small">El administrador lo agrega en Firebase Console → Firestore → colección <code>staff</code> → documento con este identificador.</p>
+                <button type="button" class="btn btn-secondary" onclick="CTX.logout().then(() => location.reload())">Usar otra cuenta</button>
+            </section>
+
+            <section id="cajaApp" hidden>
+                <div class="caja-head">
+                    <div>
+                        <h1 class="app-title">Validar premio</h1>
+                        <p class="muted">Atiende: <b id="cashierName"></b></p>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="cajaLogout">Cerrar sesión</button>
+                </div>
+                <div class="caja-grid">
+                    <div class="caja-card">
+                        <button type="button" class="scan-big" id="scanBtn">
+                            <span class="scan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
+                            <span><strong>Escanear QR del cliente</strong><small>El cliente lo muestra en su perfil</small></span>
+                        </button>
+                        <p class="auth-or"><span>o escribe el código</span></p>
+                        <form class="caja-form" id="codeForm">
+                            <label class="sr-only" for="codeInput">Código del premio</label>
+                            <input id="codeInput" class="caja-input" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7P2QX">
+                            <button type="submit" class="btn btn-primary">Verificar</button>
+                        </form>
+                        <div class="caja-result" id="result" aria-live="polite" hidden></div>
+                    </div>
+                    <aside class="caja-card">
+                        <h2>Entregados en esta sesión</h2>
+                        <ul class="caja-history" id="history"></ul>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="products.js"></script>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script type="module" src="firebase-backend.js"></script>
+    <script src="caja.js"></script>
+</body>
+</html>

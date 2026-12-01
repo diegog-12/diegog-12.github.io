@@ -14,7 +14,7 @@ const CTX = (() => {
     const LOYALTY = (typeof SITE !== "undefined" && SITE.loyalty) || { stamps: 8, reward: "un premio" };
     const MAX_ATTEMPTS = (typeof SITE !== "undefined" && SITE.quizAttemptsPerDay) || 3;
     const AVATAR_COLORS = ["#E87A14", "#1D5457", "#A23B5C", "#2E4766", "#4E6B3A", "#C24E16"];
-    const DATA_FIELDS = ["correct", "wrong", "correctDays", "attempts", "reading", "finished", "redeemedStamps", "pendingReward", "cardsCompleted"];
+    const DATA_FIELDS = ["correct", "wrong", "correctDays", "attempts", "reading", "finished", "redeemedStamps", "pendingReward", "cardsCompleted", "lastRewardDay"];
 
     /* ---------- utilidades ---------- */
 
@@ -55,7 +55,7 @@ const CTX = (() => {
     const normUser = (u) => String(u || "").trim().toLowerCase().replace(/^@/, "");
     const blankData = () => ({
         stamps: [], cardsCompleted: 0, correct: 0, wrong: 0, correctDays: [], attempts: { date: "", n: 0 },
-        activity: [], reading: null, finished: [], redeemedStamps: 0, pendingReward: null,
+        activity: [], reading: null, finished: [], redeemedStamps: 0, pendingReward: null, lastRewardDay: 0,
     });
     const pickColor = (seed) => AVATAR_COLORS[[...String(seed)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
 
@@ -132,7 +132,7 @@ const CTX = (() => {
     // firebase-backend.js llama a esto cuando hay configuración de Firebase
     async function useBackend(b) {
         backend = b;
-        try { await b.init(); } catch (err) { console.error(err); }
+        try { await b.init(); await refreshReward(); } catch (err) { console.error(err); }
         resolveReady();
     }
 
@@ -152,6 +152,7 @@ const CTX = (() => {
     }
     async function login(input) {
         await backend.login(input);
+        await refreshReward();
         await applyPendingStamp();
         return current();
     }
@@ -258,7 +259,8 @@ const CTX = (() => {
         if (count === LOYALTY.stamps) {
             completed = true;
             d.cardsCompleted = (d.cardsCompleted || 0) + 1;
-            d.pendingReward = { since: Date.now(), code: rewardCode() };
+            d.pendingReward = { since: Date.now(), code: null };
+            await issueReward();
             await activity("card", `completó su cartilla y ganó ${LOYALTY.reward}`);
         } else {
             await activity("stamp", `ganó un sello (${count} de ${LOYALTY.stamps})`);
@@ -267,6 +269,57 @@ const CTX = (() => {
         return { stamped: true, count, completed };
     }
 
+    // Registra el premio (en Firebase, el servidor verifica los 8 sellos)
+    async function issueReward() {
+        const d = state.data;
+        if (!d || !d.pendingReward || d.pendingReward.code) return d?.pendingReward?.code || null;
+        if (!backend.issueReward) {
+            d.pendingReward.code = rewardCode();
+            await save();
+            return d.pendingReward.code;
+        }
+        const days = d.stamps.map(dayNumber).filter((n) => n > (d.lastRewardDay || 0)).sort((a, b) => a - b).slice(0, LOYALTY.stamps);
+        for (let i = 0; i < 3; i++) {
+            const code = rewardCode();
+            const ok = await backend.issueReward(code, days, d.pendingReward);
+            if (ok) {
+                d.lastRewardDay = days[days.length - 1];
+                d.pendingReward = { since: d.pendingReward.since, code };
+                return code;
+            }
+        }
+        d.pendingReward.error = true;
+        return null;
+    }
+
+    // Si la caja ya entregó el premio, reinicia la cartilla
+    async function refreshReward() {
+        const d = state.data;
+        if (!d || !d.pendingReward) return false;
+        if (!d.pendingReward.code && backend.issueReward) { await issueReward(); return false; }
+        if (!backend.getReward || !d.pendingReward.code) return false;
+        const r = await backend.getReward(d.pendingReward.code).catch(() => null);
+        if (r && r.status === "redeemed") {
+            d.redeemedStamps = (d.redeemedStamps || 0) + LOYALTY.stamps;
+            d.pendingReward = null;
+            await activity("redeem", `canjeó su premio: ${LOYALTY.reward}`);
+            await save();
+            document.dispatchEvent(new CustomEvent("ctx:change"));
+            return true;
+        }
+        return false;
+    }
+
+    /* ---------- caja (personal autorizado) ---------- */
+
+    const needFirebase = () => { throw new Error("La validación en caja necesita Firebase conectado."); };
+    const Staff = {
+        isStaff: () => (backend.isStaff ? backend.isStaff() : Promise.resolve(false)),
+        lookup: (code) => (backend.lookupReward ? backend.lookupReward(String(code).trim().toUpperCase()) : needFirebase()),
+        confirm: (code) => (backend.confirmReward ? backend.confirmReward(String(code).trim().toUpperCase()) : needFirebase()),
+    };
+
+    // En modo local el cliente confirma por sí mismo (no hay servidor que valide)
     async function redeemReward() {
         const d = state.data;
         if (!d || !d.pendingReward) return;
@@ -354,9 +407,34 @@ const CTX = (() => {
                 </div>
                 <ol class="cartilla-slots">${slots}</ol>
                 <p class="cartilla-foot">${done
-                    ? `<strong>¡Cartilla completa!</strong> Muestra esta pantalla en caja para canjear ${esc(LOYALTY.reward)}. Código: <b class="reward-code">${esc(done.code)}</b>`
+                    ? done.code
+                        ? `<strong>¡Cartilla completa!</strong> Muestra este código en caja para canjear ${esc(LOYALTY.reward)}.`
+                        : `<strong>¡Cartilla completa!</strong> Estamos registrando tu premio… si no aparece el código, revisa tu conexión y vuelve a abrir esta página.`
                     : `${count} de ${LOYALTY.stamps} sellos · Al completarla ganas <strong>${esc(LOYALTY.reward)}</strong> · 1 sello por día`}</p>
+                ${done && done.code ? `<div class="reward-ticket"><div class="reward-qr" data-reward-qr="${esc(done.code)}" aria-hidden="true"></div><div><span>Código del premio</span><b class="reward-code">${esc(done.code)}</b></div></div>` : ""}
             </div>`;
+        const qrBox = el.querySelector("[data-reward-qr]");
+        if (qrBox) drawRewardQR(qrBox, qrBox.dataset.rewardQr);
+    }
+
+    // QR del premio: la caja lo escanea para validarlo
+    function loadScript(src, globalName) {
+        if (window[globalName]) return Promise.resolve(window[globalName]);
+        return new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = src;
+            s.onload = () => resolve(window[globalName]);
+            s.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+            document.head.appendChild(s);
+        });
+    }
+    function drawRewardQR(box, code) {
+        loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js", "qrcode").then((qrcode) => {
+            const qr = qrcode(0, "M");
+            qr.addData(`CTXPREMIO:${code}`);
+            qr.make();
+            box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+        }).catch(() => { box.remove(); });
     }
 
     // Chip de perfil en el menú
@@ -398,7 +476,9 @@ const CTX = (() => {
         return null;
     }
 
-    async function openScanner() {
+    let scanHandler = null;
+    async function openScanner(opts = {}) {
+        scanHandler = typeof opts.onCode === "function" ? opts.onCode : null;
         if (!scannerEl) {
             scannerEl = document.createElement("div");
             scannerEl.className = "scanner";
@@ -425,6 +505,10 @@ const CTX = (() => {
             scannerEl.addEventListener("click", (e) => { if (e.target === scannerEl) closeScanner(); });
             document.addEventListener("keydown", (e) => { if (e.key === "Escape" && scannerEl?.classList.contains("open")) closeScanner(); });
         }
+        scannerEl.querySelector(".scanner-top p").innerHTML = scanHandler
+            ? "<strong>Escanear premio</strong> Apunta al QR que muestra el cliente"
+            : "<strong>Escanéame</strong> Apunta al QR de tu taza o empaque";
+        scannerEl.querySelector(".scanner-actions").hidden = !!scanHandler;
         const video = scannerEl.querySelector("video");
         const msg = scannerEl.querySelector(".scanner-msg");
         scannerEl.classList.add("open");
@@ -477,6 +561,18 @@ const CTX = (() => {
                     }
                 } catch { text = null; }
                 if (text) {
+                    if (scanHandler) {
+                        const handled = scanHandler(text);
+                        if (handled) {
+                            if (navigator.vibrate) navigator.vibrate(60);
+                            closeScanner();
+                            return;
+                        }
+                        msg.hidden = false;
+                        msg.textContent = "Ese QR no es un premio de Contexto.";
+                        rafId = requestAnimationFrame(tick);
+                        return;
+                    }
                     const target = retoUrlFrom(text);
                     if (target) {
                         msg.hidden = false;
@@ -520,7 +616,7 @@ const CTX = (() => {
         register, login, loginWithGoogle, resetPassword, logout, current, updateProfile, data, save,
         attemptsToday, useAttempt, attemptsLeft, recordAnswer, stampToday, stampedToday,
         currentCardCount, redeemReward, streak, setReading, updatePage,
-        renderCard, renderChips, openScanner, closeScanner, useBackend,
+        renderCard, renderChips, openScanner, closeScanner, useBackend, refreshReward, Staff,
         // piezas internas que usa firebase-backend.js
         _internal: { setState, blankData, pickColor, validateRegistration, normUser, dayString, state },
     };

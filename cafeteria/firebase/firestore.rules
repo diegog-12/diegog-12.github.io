@@ -16,6 +16,64 @@ service cloud.firestore {
       return int(math.floor((request.time.toMillis() - 18000000) / 86400000));
     }
 
+    // Personal de caja: el dueño crea a mano un documento staff/{uid} en la consola
+    function isStaff() {
+      return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+    function userDoc(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function hasStamp(uid, day) {
+      return exists(/databases/$(database)/documents/users/$(uid)/stamps/$(string(day)));
+    }
+
+    match /staff/{uid} {
+      allow get: if isOwner(uid);
+      allow list, write: if false;
+    }
+
+    // Premios: se crean al completar la cartilla y solo el personal los marca como entregados
+    match /rewards/{code} {
+      allow get: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow list: if false;
+
+      // Solo si existen los 8 sellos indicados, en días distintos y ordenados,
+      // y ninguno se usó en un premio anterior (lastRewardDay avanza en la misma operación)
+      allow create: if signedIn()
+        && code.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'name', 'days', 'status', 'created'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.created == request.time
+        && request.resource.data.username == get(userDoc(request.auth.uid)).data.username
+        && request.resource.data.days is list
+        && request.resource.data.days.size() == 8
+        && request.resource.data.days[0] > get(userDoc(request.auth.uid)).data.get('lastRewardDay', 0)
+        && request.resource.data.days[0] < request.resource.data.days[1]
+        && request.resource.data.days[1] < request.resource.data.days[2]
+        && request.resource.data.days[2] < request.resource.data.days[3]
+        && request.resource.data.days[3] < request.resource.data.days[4]
+        && request.resource.data.days[4] < request.resource.data.days[5]
+        && request.resource.data.days[5] < request.resource.data.days[6]
+        && request.resource.data.days[6] < request.resource.data.days[7]
+        && getAfter(userDoc(request.auth.uid)).data.lastRewardDay == request.resource.data.days[7]
+        && hasStamp(request.auth.uid, request.resource.data.days[0])
+        && hasStamp(request.auth.uid, request.resource.data.days[1])
+        && hasStamp(request.auth.uid, request.resource.data.days[2])
+        && hasStamp(request.auth.uid, request.resource.data.days[3])
+        && hasStamp(request.auth.uid, request.resource.data.days[4])
+        && hasStamp(request.auth.uid, request.resource.data.days[5])
+        && hasStamp(request.auth.uid, request.resource.data.days[6])
+        && hasStamp(request.auth.uid, request.resource.data.days[7]);
+
+      allow update: if isStaff()
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'redeemedAt', 'redeemedBy'])
+        && request.resource.data.status == 'redeemed'
+        && request.resource.data.redeemedAt == request.time
+        && request.resource.data.redeemedBy == request.auth.uid;
+
+      allow delete: if false;
+    }
+
     // Nombres de usuario únicos: se reservan una sola vez
     match /usernames/{name} {
       allow get: if true;
@@ -41,7 +99,8 @@ service cloud.firestore {
         && request.resource.data.username == resource.data.username
         && request.resource.data.created == resource.data.created
         && request.resource.data.redeemedStamps is int
-        && request.resource.data.redeemedStamps >= resource.data.redeemedStamps;
+        && request.resource.data.redeemedStamps >= resource.data.redeemedStamps
+        && request.resource.data.get('lastRewardDay', 0) >= resource.data.get('lastRewardDay', 0);
 
       allow delete: if false;
 

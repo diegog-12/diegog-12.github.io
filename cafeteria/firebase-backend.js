@@ -168,6 +168,53 @@ async function start() {
                 return false;
             }
         },
+        // Premio: se crea junto con el avance de lastRewardDay (las reglas verifican los 8 sellos)
+        async issueReward(code, days, pending) {
+            try {
+                const batch = F.writeBatch(db);
+                batch.update(userRef(state.user.uid), { lastRewardDay: days[days.length - 1], pendingReward: { since: pending.since, code } });
+                batch.set(F.doc(db, "rewards", code), {
+                    uid: state.user.uid, username: state.user.username, name: state.user.name,
+                    days, status: "pending", created: F.serverTimestamp(),
+                });
+                await batch.commit();
+                return true;
+            } catch (err) {
+                console.error("No se pudo registrar el premio:", err);
+                return false;
+            }
+        },
+        async getReward(code) {
+            const snap = await F.getDoc(F.doc(db, "rewards", code));
+            return snap.exists() ? snap.data() : null;
+        },
+        async isStaff() {
+            if (!state.user) return false;
+            try { return (await F.getDoc(F.doc(db, "staff", state.user.uid))).exists(); } catch { return false; }
+        },
+        async lookupReward(code) {
+            try {
+                const snap = await F.getDoc(F.doc(db, "rewards", code));
+                if (!snap.exists()) return { found: false };
+                const r = snap.data();
+                return { found: true, code, ...r, created: r.created?.toDate?.() || null, redeemedAt: r.redeemedAt?.toDate?.() || null };
+            } catch (err) { throw friendly(err); }
+        },
+        async confirmReward(code) {
+            try {
+                return await F.runTransaction(db, async (tx) => {
+                    const ref = F.doc(db, "rewards", code);
+                    const snap = await tx.get(ref);
+                    if (!snap.exists()) throw Object.assign(new Error("Ese código no existe."), { code: "not-found" });
+                    if (snap.data().status !== "pending") throw Object.assign(new Error("Este premio ya fue entregado."), { code: "already-redeemed" });
+                    tx.update(ref, { status: "redeemed", redeemedAt: F.serverTimestamp(), redeemedBy: state.user.uid });
+                    return true;
+                });
+            } catch (err) {
+                if (err.code === "not-found" || err.code === "already-redeemed") throw err;
+                throw friendly(err);
+            }
+        },
         async addActivity(entry) {
             const clean = Object.fromEntries(Object.entries(entry).filter(([, v]) => v !== undefined));
             await F.addDoc(F.collection(db, "users", state.user.uid, "activity"), clean).catch((e) => console.error(e));

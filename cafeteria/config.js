@@ -30,6 +30,8 @@ const SITE = {
 
     // Cartilla de sellos: cuántos sellos se necesitan y qué se gana al completarla.
     // ⚠️ Decide tú el premio real; este es solo un ejemplo.
+    // ⚠️ Con Firebase, las reglas de firebase/firestore.rules exigen 8 sellos:
+    //    si cambias "stamps", también hay que ajustar esas reglas.
     loyalty: {
         stamps: 8,
         reward: "1 café de la casa gratis",

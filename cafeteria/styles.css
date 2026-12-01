@@ -2984,3 +2984,57 @@ body.overlay-open .chat-nudge {
 .consent a { color: var(--coffee-dark); font-weight: 700; text-decoration-color: var(--accent-orange); }
 .privacy-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
 .privacy-actions [hidden] { display: none; }
+
+/* ticket del premio (QR) */
+.reward-ticket { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.8rem; padding: 0.7rem; background: var(--bg-light); color: var(--coffee-dark); border-radius: 14px; border: 2px dashed var(--coffee-dark); }
+.reward-qr { width: 92px; height: 92px; flex: none; background: #fff; border-radius: 8px; padding: 4px; }
+.reward-qr svg { width: 100%; height: 100%; display: block; }
+.reward-ticket span { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.reward-ticket .reward-code { font-size: 1.5rem; padding: 0.1rem 0.5rem; background: var(--bubble); }
+
+/* pantalla de caja */
+.caja-body { background: var(--bg-cream); }
+.caja-top { background: var(--coffee-dark); color: var(--bg-light); padding: 0.9rem 0; }
+.caja-top-in { display: flex; align-items: center; justify-content: space-between; }
+.caja-top .brand-nav { color: var(--bg-light); }
+.caja-badge { padding: 0.3rem 0.9rem; border-radius: 50px; background: var(--bubble); color: var(--coffee-dark); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+.caja-wrap { max-width: 980px; }
+.caja-wrap [hidden] { display: none !important; }
+.caja-card { background: var(--bg-light); border: 2.5px solid var(--coffee-dark); border-radius: 24px; padding: 1.6rem; box-shadow: 8px 8px 0 var(--teal); }
+.caja-card > p + p { margin-top: 0.7rem; }
+.caja-card .btn { margin-top: 1rem; }
+.caja-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.caja-head .btn { margin-top: 0; }
+.caja-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); gap: 1.4rem; align-items: start; }
+.caja-form { display: flex; gap: 0.6rem; }
+.caja-form .btn { margin-top: 0; }
+.caja-input { flex: 1; min-width: 0; padding: 0.8rem 1rem; border-radius: 14px; border: 2.5px solid var(--coffee-dark); background: #fff; color: var(--coffee-dark); font: 800 1.8rem/1 monospace; letter-spacing: 0.3em; text-transform: uppercase; text-align: center; }
+.caja-input:focus { outline: none; box-shadow: 4px 4px 0 var(--accent-orange); }
+.caja-result { margin-top: 1.4rem; padding: 1.3rem; border-radius: 18px; border: 2.5px solid var(--coffee-dark); }
+.caja-result.pop { animation: card-in 0.45s var(--ease-out); }
+.caja-result h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+.caja-result.ok { background: #E3F3E5; border-color: var(--true-green); }
+.caja-result.ok h2, .caja-result.done h2 { color: var(--true-green); }
+.caja-result.done { background: #E3F3E5; border-color: var(--true-green); }
+.caja-result.used { background: #FFF1D9; border-color: var(--accent-orange); }
+.caja-result.used h2 { color: #A4520A; }
+.caja-result.bad { background: #FBE4E1; border-color: var(--false-red); }
+.caja-result.bad h2 { color: var(--false-red); }
+.caja-result.wait { background: var(--bg-cream); }
+.caja-person { display: flex; align-items: center; gap: 0.8rem; margin: 0.8rem 0; }
+.caja-person .avatar { width: 52px; height: 52px; font-size: 1.2rem; }
+.caja-person b { display: block; font-size: 1.25rem; }
+.caja-person span { color: var(--text-muted); }
+.caja-facts { display: grid; gap: 0.4rem; margin-bottom: 0.4rem; }
+.caja-facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1.5px dashed rgba(36, 22, 15, 0.2); }
+.caja-facts dt { color: var(--text-muted); font-weight: 600; }
+.caja-facts dd { font-weight: 800; text-align: right; }
+.caja-confirm { font-size: 1.05rem; padding: 1rem; }
+.caja-history { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+.caja-history li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--bg-cream); font-size: 0.9rem; }
+.caja-history b { font-family: monospace; letter-spacing: 0.1em; }
+.caja-history time { color: var(--text-muted); font-size: 0.8rem; }
+.caja-history li.muted { display: block; background: none; padding: 0; }
+.caja-uid { font: 700 1rem monospace; padding: 0.7rem 1rem; background: var(--bg-cream); border-radius: 12px; word-break: break-all; user-select: all; }
+@media (max-width: 800px) { .caja-grid { grid-template-columns: 1fr; } .caja-input { font-size: 1.4rem; } }
+.caja-body .chat-launcher, .caja-body .chat-panel, .caja-body .chat-nudge { display: none !important; }

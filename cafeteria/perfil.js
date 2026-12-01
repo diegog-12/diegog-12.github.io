@@ -47,7 +47,7 @@
     function afterAuth(user) {
         CTX.renderChips();
         const back = params.get("volver");
-        if (back === "reto" || back === "biblioteca") { location.href = `${back}.html`; return; }
+        if (["reto", "biblioteca", "caja"].includes(back)) { location.href = `${back}.html`; return; }
         render();
         toast(`¡Hola, ${user.name.split(" ")[0]}!`);
     }
@@ -105,10 +105,17 @@
 
         CTX.renderCard($("cartilla"));
         $("cardActions").innerHTML = d.pendingReward
-            ? `<button type="button" class="btn btn-primary" id="redeemBtn">Ya canjeé mi premio: empezar nueva cartilla</button>`
+            ? CTX.mode() === "firebase"
+                ? `<p class="card-note">Muestra el QR en caja. Cuando te entreguen el premio, tu cartilla se reinicia sola.</p><button type="button" class="btn btn-secondary" id="refreshReward">Ya me lo entregaron: actualizar</button>`
+                : `<button type="button" class="btn btn-primary" id="redeemBtn">Ya canjeé mi premio: empezar nueva cartilla</button>`
             : CTX.stampedToday()
                 ? `<p class="card-note">Ya ganaste tu sello de hoy. ¡Vuelve mañana!</p>`
                 : `<button type="button" class="btn btn-primary" data-open-scanner>Escanear QR y ganar mi sello de hoy</button> <a class="btn btn-secondary" href="reto.html">Jugar sin QR</a>`;
+        $("refreshReward")?.addEventListener("click", async () => {
+            const done = await CTX.refreshReward();
+            render();
+            toast(done ? "¡Premio canjeado! Empezaste una cartilla nueva." : "Todavía no aparece como entregado en caja.");
+        });
         $("redeemBtn")?.addEventListener("click", () => {
             if (confirm("¿Confirmas que ya canjeaste tu premio en caja? Se empezará una cartilla nueva.")) CTX.redeemReward().then(render);
         });

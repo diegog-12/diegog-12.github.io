@@ -57,6 +57,30 @@ la dan las reglas del paso 3.
 
 6. Sube los cambios a GitHub. ¡Listo!
 
+## 5. Autorizar al personal de caja
+
+La pantalla `caja.html` sirve para validar y entregar los premios de la cartilla.
+Solo pueden usarla las cuentas que tú autorices:
+
+1. La persona de caja crea su cuenta normal en la web (Mi perfil → Crear cuenta).
+2. Abre `caja.html`. Verá "Sin permiso de caja" y un **identificador** (una
+   cadena larga de letras y números). Te lo pasa.
+3. En Firebase Console → **Firestore Database** → **Iniciar colección**:
+   - ID de la colección: `staff`
+   - ID del documento: pega el identificador
+   - Agrega un campo `rol` (texto) con el valor `caja` → Guardar.
+4. La persona recarga `caja.html` y ya puede validar premios.
+
+Para quitarle el permiso, borra su documento de la colección `staff`.
+
+Cómo se usa en caja:
+
+- El cliente abre **Mi perfil** y muestra el QR (o el código de 6 caracteres) de su cartilla completa.
+- En caja se toca **Escanear QR del cliente** o se escribe el código → **Verificar**.
+- Si sale **Premio válido**, se entrega el premio y se toca **Entregar premio y marcarlo como usado**.
+- Si el código ya se usó, la pantalla lo indica con la fecha en que se entregó.
+- La cartilla del cliente se reinicia sola.
+
 ## Cómo comprobar que funciona
 
 - En **Mi perfil** aparece el botón **Continuar con Google** y el registro pide correo.
@@ -73,6 +97,12 @@ Protegido por el servidor:
 - Nadie puede leer ni modificar los datos de otra persona.
 - Los nombres de usuario son únicos.
 - Las contraseñas las guarda Google (con recuperación por correo).
+- Los premios: el servidor solo los crea si existen los 8 sellos, cada sello
+  sirve para un solo premio y solo el personal autorizado puede marcarlos como
+  entregados (una sola vez).
+
+> Si cambias la cantidad de sellos de la cartilla (en `config.js`), avísale a
+> quien mantenga la web: las reglas de `firestore.rules` están hechas para 8.
 
 No protegido todavía:
 
@@ -81,5 +111,3 @@ No protegido todavía:
   (pero solo uno por día). Para cerrarlo hace falta revisar las respuestas
   en el servidor con Cloud Functions, que requiere el plan Blaze (de pago
   por uso, con cuota gratuita).
-- **El código del premio** lo genera el celular del cliente. Para validarlo
-  en caja haría falta una pantalla para el personal.
