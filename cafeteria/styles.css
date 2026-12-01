@@ -2940,3 +2940,14 @@ body.overlay-open .chat-nudge {
     .lib-card { flex-direction: column; }
     .lib-card .book-cover-lg { width: 100px; height: 140px; }
 }
+
+/* acceso con Firebase */
+.btn-google { background: #fff; color: #24160F; border: 2px solid var(--coffee-dark); border-radius: 12px; margin-bottom: 0.4rem; }
+.btn-google svg { width: 20px; height: 20px; }
+.btn-google:hover { box-shadow: 4px 4px 0 var(--accent-orange); }
+.btn-google[hidden], .auth-or[hidden], .link-btn[hidden], .auth-form label[hidden] { display: none; }
+.auth-or { display: flex; align-items: center; gap: 0.8rem; margin: 0.8rem 0; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; border-top: 1.5px dashed rgba(36, 22, 15, 0.25); }
+.link-btn { background: none; border: none; color: var(--coffee-dark); font: inherit; font-size: 0.88rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-orange); text-underline-offset: 3px; cursor: pointer; justify-self: center; }
+.auth-info { margin-top: 1rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: #DDF0E0; color: var(--true-green); font-weight: 600; font-size: 0.9rem; }
+.auth-info[hidden] { display: none; }

@@ -45,7 +45,7 @@
         renderFacts("");
     }
 
-    document.querySelectorAll("[data-answer]").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-answer]").forEach((btn) => btn.addEventListener("click", async () => {
         if (answered) return;
         answered = true;
         $("retoQuestion").classList.add("answered");
@@ -60,7 +60,7 @@
         void stamp.offsetWidth;
         stamp.classList.add("show");
 
-        const res = CTX.recordAnswer(q, correct);
+        const res = await CTX.recordAnswer(q, correct);
         $("retoVerdict").textContent = correct ? "¡Buen criterio! Acertaste." : "Esta vez no. Así se verifica:";
         $("retoVerdict").className = `reto-verdict ${correct ? "ok" : "ko"}`;
         $("retoExplain").textContent = q.explain;
@@ -130,6 +130,5 @@
         if ($("factSearch").value.trim()) window.open($("lnkFactCheck").href, "_blank", "noopener");
     });
 
-    CTX.renderCard($("cartilla"));
-    showQuestion();
+    CTX.ready.then(() => { CTX.renderCard($("cartilla")); showQuestion(); });
 })();

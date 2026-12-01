@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// =========================================================
+// Contexto — reglas de seguridad de Firestore
+// Pégalas en Firebase Console → Firestore Database → Reglas.
+// =========================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Día actual en Perú (UTC-5) contado en días desde 1970, según el reloj del servidor
+    function limaDay() {
+      return int(math.floor((request.time.toMillis() - 18000000) / 86400000));
+    }
+
+    // Nombres de usuario únicos: se reservan una sola vez
+    match /usernames/{name} {
+      allow get: if true;
+      allow create: if signedIn()
+        && name.matches('^[a-z0-9_.]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && request.resource.data.username is string
+        && exists(/databases/$(database)/documents/usernames/$(request.resource.data.username))
+        && get(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid
+        && request.resource.data.redeemedStamps == 0;
+
+      // Nadie puede cambiar su usuario ni su fecha de alta,
+      // y los premios canjeados solo pueden aumentar
+      allow update: if isOwner(uid)
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.created == resource.data.created
+        && request.resource.data.redeemedStamps is int
+        && request.resource.data.redeemedStamps >= resource.data.redeemedStamps;
+
+      allow delete: if false;
+
+      // Sellos: el id del documento es el día de Lima. Solo se puede crear
+      // el sello de HOY (según el servidor), una vez, y nunca editarlo ni borrarlo.
+      match /stamps/{day} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && day == string(limaDay())
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+
+      // Actividad del perfil: se agrega, no se edita
+      match /activity/{id} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.type is string
+          && request.resource.data.text is string
+          && request.resource.data.text.size() < 200;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

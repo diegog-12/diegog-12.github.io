@@ -48,8 +48,7 @@
             </div>`;
         $("libPageForm").addEventListener("submit", (e) => {
             e.preventDefault();
-            CTX.updatePage($("libPage").value, r.total);
-            render();
+            CTX.updatePage($("libPage").value, r.total).then(render);
         });
     }
 
@@ -99,8 +98,7 @@
         const book = BOOKS.find((b) => b.id === btn.dataset.start);
         const d = CTX.data();
         if (d.reading && d.reading.page < d.reading.total && !confirm(`¿Cambiar “${d.reading.title}” por “${book.title}”?`)) return;
-        CTX.setReading(book);
-        render();
+        CTX.setReading(book).then(render);
         $("libNow").scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
@@ -113,5 +111,5 @@
     });
     $("libSearch").addEventListener("input", (e) => { query = e.target.value; renderGrid(); });
 
-    render();
+    CTX.ready.then(render);
 })();

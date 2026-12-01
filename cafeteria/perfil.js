@@ -24,11 +24,25 @@
         $("loginForm").hidden = mode !== "login";
         $("registerForm").hidden = mode !== "register";
         $("authError").hidden = true;
+        $("authInfo").hidden = true;
+        const fb = CTX.mode() === "firebase";
+        $("regEmailWrap").hidden = !fb;
+        $("regEmail").required = fb;
+        $("loginIdLabel").textContent = fb ? "Correo" : "Usuario";
+        $("loginUser").type = fb ? "email" : "text";
+        $("loginUser").autocomplete = fb ? "email" : "username";
+        $("googleBtn").hidden = !fb;
+        $("authOr").hidden = !fb;
+        $("forgotBtn").hidden = !fb || mode !== "login";
+        $("authNote").textContent = fb
+            ? "Tu cuenta está protegida con Firebase de Google: funciona en cualquier dispositivo."
+            : "Por ahora tu cuenta se guarda solo en este dispositivo y navegador.";
     }
 
     document.querySelectorAll("[data-auth-tab]").forEach((t) => t.addEventListener("click", () => showAuth(t.dataset.authTab)));
 
-    function authError(msg) { const e = $("authError"); e.textContent = msg; e.hidden = false; }
+    function authError(msg) { const e = $("authError"); e.textContent = msg; e.hidden = false; $("authInfo").hidden = true; }
+    function busy(form, on) { form.querySelectorAll("button").forEach((b) => (b.disabled = on)); }
 
     function afterAuth(user) {
         CTX.renderChips();
@@ -40,13 +54,30 @@
 
     $("loginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        try { afterAuth(await CTX.login({ username: $("loginUser").value, password: $("loginPass").value })); }
+        busy(e.target, true);
+        try { afterAuth(await CTX.login({ id: $("loginUser").value, password: $("loginPass").value })); }
         catch (err) { authError(err.message); }
+        finally { busy(e.target, false); }
     });
     $("registerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        try { afterAuth(await CTX.register({ name: $("regName").value, username: $("regUser").value, password: $("regPass").value })); }
+        busy(e.target, true);
+        try { afterAuth(await CTX.register({ name: $("regName").value, username: $("regUser").value, email: $("regEmail").value, password: $("regPass").value })); }
         catch (err) { authError(err.message); }
+        finally { busy(e.target, false); }
+    });
+    $("googleBtn").addEventListener("click", async () => {
+        try { afterAuth(await CTX.loginWithGoogle()); } catch (err) { authError(err.message); }
+    });
+    $("forgotBtn").addEventListener("click", async () => {
+        const email = $("loginUser").value.trim();
+        if (!email.includes("@")) { authError("Escribe tu correo arriba y vuelve a tocar “¿Olvidaste tu contraseña?”."); return; }
+        try {
+            await CTX.resetPassword(email);
+            $("authError").hidden = true;
+            $("authInfo").textContent = `Te enviamos un correo a ${email} para crear una nueva contraseña.`;
+            $("authInfo").hidden = false;
+        } catch (err) { authError(err.message); }
     });
 
     /* ---------- perfil ---------- */
@@ -79,7 +110,7 @@
                 ? `<p class="card-note">Ya ganaste tu sello de hoy. ¡Vuelve mañana!</p>`
                 : `<button type="button" class="btn btn-primary" data-open-scanner>Escanear QR y ganar mi sello de hoy</button> <a class="btn btn-secondary" href="reto.html">Jugar sin QR</a>`;
         $("redeemBtn")?.addEventListener("click", () => {
-            if (confirm("¿Confirmas que ya canjeaste tu premio en caja? Se empezará una cartilla nueva.")) { CTX.redeemReward(); render(); }
+            if (confirm("¿Confirmas que ya canjeaste tu premio en caja? Se empezará una cartilla nueva.")) CTX.redeemReward().then(render);
         });
 
         renderReading(d);
@@ -113,10 +144,10 @@
                     </form>
                 </div>
             </div>`;
-        $("pageForm").addEventListener("submit", (e) => {
+        $("pageForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const before = CTX.data().reading.page;
-            CTX.updatePage($("pageInput").value, $("totalInput").value);
+            await CTX.updatePage($("pageInput").value, $("totalInput").value);
             const after = CTX.data().reading;
             render();
             toast(after.page >= after.total ? `¡Terminaste “${after.title}”!` : after.page > before ? `+${after.page - before} páginas. ¡Sigue así!` : "Avance guardado");
@@ -145,8 +176,7 @@
         const book = BOOKS.find((b) => b.id === btn.dataset.read);
         const d = CTX.data();
         if (d.reading && d.reading.page < d.reading.total && !confirm(`¿Cambiar “${d.reading.title}” por “${book.title}”? Se guardará como nuevo libro en curso.`)) return;
-        CTX.setReading(book);
-        render();
+        CTX.setReading(book).then(render);
         $("reading").scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
@@ -172,11 +202,9 @@
     });
     $("editForm").addEventListener("submit", (e) => {
         if (e.submitter && e.submitter.value === "cancel") return;
-        CTX.updateProfile({ name: $("editName").value, bio: $("editBio").value });
-        CTX.renderChips();
-        render();
+        CTX.updateProfile({ name: $("editName").value, bio: $("editBio").value }).then(render);
     });
-    $("logoutBtn").addEventListener("click", () => { CTX.logout(); CTX.renderChips(); render(); });
+    $("logoutBtn").addEventListener("click", () => CTX.logout().then(render));
 
     /* ---------- aviso ---------- */
 
@@ -190,5 +218,5 @@
         toastT = setTimeout(() => (el.hidden = true), 2600);
     }
 
-    render();
+    CTX.ready.then(render);
 })();
